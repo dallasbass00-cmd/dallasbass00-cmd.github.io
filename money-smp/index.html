@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Home of Greed: A Money SMP History</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --ink:#0d0f0c; --felt:#0f2a1e; --felt2:#143826; --cash:#7bd88f; --cash-d:#3f9a57;
+  --gold:#e8c35a; --gold-d:#a8862c; --paper:#f3ead2; --paper2:#e7dcbc; --muted:#a9b8a8;
+  --blood:#d8584a; --red:#e0473c; --yellow:#f2cf3b; --green:#4cc36a; --blue:#4fb6e8;
+  --purple:#a46ee8; --pink:#f07ab6; --orange:#f39a3d; --cyan:#37d6d0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:"Source Serif 4",Georgia,serif;font-size:19px;line-height:1.65}
+a{color:var(--cash)}
+.mono{font-family:"IBM Plex Mono",monospace}
+h1,h2,h3{font-family:"Abril Fatface",serif;font-weight:400;letter-spacing:.5px;line-height:1.1}
+h2{font-size:clamp(2.2rem,5vw,3.6rem);margin:.2em 0 .3em}
+h3{font-size:1.6rem;margin:1.6em 0 .4em;color:var(--gold)}
+p{margin:0 0 1em}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px}
+.wide{max-width:1180px;margin:0 auto;padding:0 22px}
+
+/* top bar */
+#bar{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(13,15,12,.92);backdrop-filter:blur(6px);border-bottom:1px solid #263826;display:flex;align-items:center;gap:10px;padding:8px 14px;font-family:"IBM Plex Mono",monospace;font-size:13px}
+#bar .brand{color:var(--gold);font-weight:600;white-space:nowrap}
+#bar nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+#bar nav::-webkit-scrollbar{display:none}
+#bar nav a{color:var(--muted);text-decoration:none;padding:4px 9px;border-radius:20px;white-space:nowrap}
+#bar nav a.on{background:var(--felt2);color:var(--cash)}
+#snd{background:none;border:1px solid var(--gold-d);color:var(--gold);border-radius:20px;padding:4px 10px;cursor:pointer;font-family:inherit;font-size:12px;white-space:nowrap}
+#prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--cash),var(--gold));z-index:60;width:0}
+
+/* hero */
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 40%,#1d4a33 0%,var(--felt) 45%,var(--ink) 100%)}
+#hero canvas{position:absolute;inset:0;width:100%;height:100%}
+#hero .in{position:relative;z-index:2;padding:90px 20px 40px}
+.kicker{font-family:"IBM Plex Mono",monospace;color:var(--cash);letter-spacing:3px;font-size:13px;text-transform:uppercase}
+#hero h1{font-size:clamp(3rem,11vw,8rem);margin:.15em 0;color:var(--gold);text-shadow:0 4px 0 #5a4612,0 0 40px rgba(232,195,90,.25)}
+#hero .sub{max-width:640px;margin:0 auto 28px;color:var(--paper2);font-size:1.15rem}
+.btn{display:inline-block;background:var(--gold);color:#1b1504;font-family:"IBM Plex Mono",monospace;font-weight:600;padding:12px 22px;border-radius:4px;text-decoration:none;border:0;cursor:pointer;font-size:15px}
+.btn:hover{background:#f4d57a}
+.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:34px}
+.stat{background:rgba(0,0,0,.35);border:1px solid #2f5a3f;border-radius:6px;padding:10px 16px;min-width:120px}
+.stat b{display:block;font-family:"Abril Fatface",serif;font-size:1.8rem;color:var(--cash);font-weight:400}
+.stat span{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+
+/* sections */
+section{padding:90px 0 40px;position:relative}
+.chap{border-top:1px solid #213122}
+.chap-head{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;margin-bottom:10px}
+.chap-num{font-family:"IBM Plex Mono",monospace;color:var(--gold);font-size:14px;letter-spacing:2px}
+.chap-meta{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.chap-meta span{border:1px solid #2c4430;padding:3px 9px;border-radius:3px}
+.lead{font-size:1.2rem;color:var(--paper2)}
+.interlude{background:linear-gradient(180deg,#121a14,#0d0f0c)}
+.interlude .tag{background:var(--felt2);color:var(--cash);font-family:"IBM Plex Mono",monospace;font-size:12px;padding:3px 10px;border-radius:20px;display:inline-block;margin-bottom:8px}
+
+/* teams */
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:18px 0 26px}
+.team{background:#111712;border:1px solid #233023;border-top:4px solid var(--c);border-radius:6px;padding:12px 14px}
+.team h4{margin:0 0 8px;font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--c);display:flex;justify-content:space-between}
+.team h4 em{font-style:normal;color:var(--paper2)}
+.team ul{list-style:none;margin:0;padding:0;font-size:15px}
+.team li{display:flex;align-items:center;gap:8px;padding:2px 0}
+.team li i{font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:11px;width:18px;color:var(--muted)}
+.head{width:22px;height:22px;image-rendering:pixelated;border-radius:3px;background:#222}
+.c-red{--c:var(--red)} .c-yellow{--c:var(--yellow)} .c-green{--c:var(--green)} .c-blue{--c:var(--blue)}
+.c-purple{--c:var(--purple)} .c-pink{--c:var(--pink)} .c-orange{--c:var(--orange)} .c-cyan{--c:var(--cyan)}
+.chip{display:inline-block;padding:0 7px;border-radius:3px;font-family:"IBM Plex Mono",monospace;font-size:.8em;background:var(--c);color:#111;font-weight:600}
+
+/* days timeline */
+.days{border-left:2px solid #2c4430;margin:10px 0 20px 6px;padding-left:22px}
+.day{position:relative;margin-bottom:22px}
+.day:before{content:"";position:absolute;left:-30px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px var(--ink)}
+.day h5{margin:0 0 4px;font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase}
+
+/* callouts */
+.box{border-radius:6px;padding:16px 18px;margin:22px 0;font-size:17px}
+.box h4{margin:0 0 6px;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+.turn{background:#1b2a14;border:1px solid #3c5c26}.turn h4{color:var(--cash)}
+.dark{background:#241312;border:1px solid #5a2620}.dark h4{color:var(--blood)}
+.rumor{background:#22201a;border:1px dashed #8a7a4a}.rumor h4{color:var(--gold)}
+.learn{background:#13202a;border:1px solid #23455c}.learn h4{color:var(--blue)}
+.badge{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:11px;padding:1px 7px;border-radius:3px;margin-right:6px;vertical-align:2px}
+.b-rumor{background:#8a7a4a;color:#111}.b-claim{background:#5c6fa0;color:#fff}.b-official{background:var(--cash-d);color:#fff}
+blockquote{margin:26px 0;padding:6px 0 6px 22px;border-left:4px solid var(--gold);font-size:1.3rem;font-style:italic;color:#fff}
+blockquote cite{display:block;font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--gold);margin-top:6px}
+
+/* standings */
+.standings{margin:18px 0 26px}
+.row{display:grid;grid-template-columns:110px 1fr 80px;align-items:center;gap:10px;margin:6px 0;font-family:"IBM Plex Mono",monospace;font-size:14px}
+.row .barw{background:#1a221b;height:22px;border-radius:3px;overflow:hidden}
+.row .bar{height:100%;width:0;background:var(--c);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.row .amt{text-align:right;color:var(--paper)}
+.row.win .amt:after{content:" \1F451"}
+.awards{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 22px}
+.award{background:#171d16;border:1px solid #2e3d2c;border-radius:4px;padding:6px 10px;font-size:14px}
+.award b{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--gold);font-weight:400;text-transform:uppercase;letter-spacing:1px}
+
+/* video */
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:18px 0}
+.vid{background:#000;border-radius:6px;overflow:hidden;border:1px solid #2a2a2a}
+.vid .frame{position:relative;padding-top:56.25%;cursor:pointer;background:#000 center/cover no-repeat}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(0deg,rgba(0,0,0,.6),rgba(0,0,0,.1))}
+.vid .play span{width:64px;height:44px;background:#d22;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.vid .play span:after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.vid .cap{padding:8px 12px;font-size:14px;font-family:"IBM Plex Mono",monospace;color:var(--paper2)}
+.vid .cap b{color:var(--gold);font-weight:600}
+
+.chart{background:#101611;border:1px solid #223322;border-radius:6px;padding:14px;margin:20px 0}
+.chart h4{margin:0 0 8px;font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--gold);text-transform:uppercase;letter-spacing:1.5px}
+.chart canvas{max-height:340px}
+
+/* timeline overview */
+.tl{display:flex;overflow-x:auto;gap:0;padding:20px 0 10px;scrollbar-color:#2c4430 transparent}
+.tl a{flex:0 0 150px;text-decoration:none;color:var(--paper);border-top:3px solid var(--c);padding:10px 12px;margin-right:6px;background:#111712}
+.tl a small{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted)}
+.tl a b{font-family:"Abril Fatface",serif;font-weight:400;font-size:1.1rem}
+.tl a span{display:block;font-size:13px;color:var(--paper2)}
+.tl a.mini{opacity:.75}
+
+/* legends */
+.legends{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:18px;margin-top:24px}
+.card{background:linear-gradient(160deg,#18261b,#0f1410);border:1px solid #2e4630;border-radius:10px;padding:18px;position:relative;overflow:hidden}
+.card .rank{position:absolute;top:10px;right:14px;font-family:"Abril Fatface",serif;font-size:2.6rem;color:rgba(232,195,90,.18)}
+.card .top{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.card .top img{width:64px;height:64px;image-rendering:pixelated;border-radius:6px;background:#222;border:2px solid var(--gold-d)}
+.card h4{margin:0;font-family:"Abril Fatface",serif;font-weight:400;font-size:1.5rem}
+.card .title{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--gold);text-transform:uppercase;letter-spacing:1px}
+.card .nums{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 10px}
+.card .nums span{font-family:"IBM Plex Mono",monospace;font-size:12px;background:#0b0f0b;border:1px solid #2b3b2b;padding:2px 8px;border-radius:3px}
+.card p{font-size:16px;margin-bottom:.7em}
+.card .nba{font-size:14px;color:var(--muted);border-top:1px dashed #2e4630;padding-top:8px;margin-top:8px}
+.card .without{font-size:15px;background:#0b100c;border-left:3px solid var(--gold);padding:8px 10px;margin-top:10px}
+
+table.rank{width:100%;border-collapse:collapse;font-size:16px;margin:16px 0}
+table.rank th{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--gold);text-align:left;border-bottom:1px solid #2e4630;padding:6px;text-transform:uppercase}
+table.rank td{border-bottom:1px solid #1d2a1e;padding:8px 6px;vertical-align:top}
+table.rank td:first-child{font-family:"Abril Fatface",serif;font-size:1.4rem;color:var(--gold);width:44px}
+footer{padding:60px 0;border-top:1px solid #213122;font-size:15px;color:var(--muted)}
+footer li{margin-bottom:4px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.reveal.vis{opacity:1;transform:none}
+@media (max-width:600px){body{font-size:17px}.row{grid-template-columns:84px 1fr 62px;font-size:12px}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="bar">
+  <span class="brand">$ MSMP</span>
+  <nav id="nav">
+    <a href="#start">Start</a><a href="#s1">S1</a><a href="#s2">S2</a><a href="#mini1">Mini 1</a><a href="#s3">S3</a><a href="#mini2">Mini 2</a><a href="#s4">S4</a><a href="#mini3">Mini 3</a><a href="#s5">S5</a><a href="#s6">S6</a><a href="#rookies">Rookies</a><a href="#s7">S7</a><a href="#jj">Jingle Jam</a><a href="#legends">Legends</a><a href="#rankings">Rankings</a><a href="#rivals">Rivalries</a><a href="#dark">Dark Side</a><a href="#next">What's Next</a>
+  </nav>
+  <button id="snd" title="Sound effects">🔊 Sound on</button>
+</div>
+
+<header id="hero">
+  <canvas id="coins"></canvas>
+  <div class="in">
+    <div class="kicker">A full history · February 2024 to December 2026</div>
+    <h1>The Home of Greed</h1>
+    <p class="sub">The story of Money SMP, the Minecraft server where creators bleed for real cash. It covers every season, every scandal, and the names you can't tell the story without.</p>
+    <a class="btn" href="#start" data-snd="coin">Start the story ↓</a>
+    <div class="stats">
+      <div class="stat"><b>7</b><span>Main seasons</span></div>
+      <div class="stat"><b>5</b><span>Spin-off events</span></div>
+      <div class="stat"><b>$4,068</b><span>Biggest win ever</span></div>
+      <div class="stat"><b>£75K+</b><span>Raised for charity</span></div>
+      <div class="stat"><b>1</b><span>Court case</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="start">
+  <div class="wrap reveal">
+    <div class="chap-num">PROLOGUE</div>
+    <h2>What Money SMP actually is</h2>
+    <p class="lead">Money SMP is a Minecraft event where teams of content creators spend about five brutal days trying to end up with the most money. Whatever balance the winning team has when the season ends gets paid out in real dollars.</p>
+    <p>Teams earn money three ways: winning the daily events the admins run, raiding other teams' bases, and killing enemy players. Every kill takes money straight out of the dead player's balance, so dying hurts twice. In the early seasons every kill was worth $10. Starting in Season 5, how much you steal depends on how good the player you killed is. Killing an S or A tier gets you $40, a B or C tier gets you $30, and a D or F tier gets you $20.</p>
+    <p>That's why the players call it the most brutal SMP in Minecraft. People stream for 10 to 12 hours a day, hide their bases at the edge of the world, and quietly break down when a base they spent two days building gets found and emptied in five minutes. The wiki sums up the whole thing as a cycle where players keep coming back to a game they say they hate, just for a shot at cold hard cash.</p>
+
+    <div class="box learn">
+      <h4>The only terms you need</h4>
+      <p><b>Tiers (S, A, B, C, D, F):</b> every player gets ranked by skill, mostly by how good they are at fighting. S is the best and F is the lowest. A team usually gets one player from each tier, which is how the seasons stay balanced.</p>
+      <p><b>Base raid:</b> finding another team's hidden base and taking or destroying everything in it.</p>
+      <p><b>Cross-teaming:</b> two teams secretly working together. It's against the rules and gets fined.</p>
+      <p style="margin:0"><b>Fines:</b> the admins take money away for breaking rules, like using banned mods, leaking the server address, or getting info from someone's stream chat (that's called streamsniping). Serious cheating gets you kicked out of the event entirely.</p>
+    </div>
+
+    <h3>Who runs it</h3>
+    <p>The server is run by <b>McSolsy</b> ("Sols"), who has been running the event since Season 1 and started playing in it himself in Season 3. The official Money SMP account lists five owners today: <b>McSolsy</b>, <b>Moretingz</b> ("Tingz"), <b>BryTheGuy</b> ("Bry"), <b>YaBoiTae</b> ("Taejon"), and <b>Flowtives</b> ("Flow"), who joined the ownership group before Season 6. The group behind the event is known as The Wheel. That detail matters, because it means several of the most important players in this history are also the people making the rules, which comes up more than once.</p>
+    <p>One rule tells you everything about the vibe here. If you die and come back naked to get your stuff, enemies aren't allowed to kill you again unless you're getting in the way. That protection runs out after 15 minutes. The fact that they needed to write that rule down tells you what was happening before it existed.</p>
+
+    <h3>The whole story at a glance</h3>
+  </div>
+  <div class="wide">
+    <div class="tl">
+      <a href="#s1" class="c-blue" style="--c:var(--blue)"><small>Feb 2024</small><b>Season 1</b><span>The experiment · Blue wins</span></a>
+      <a href="#s2" style="--c:var(--yellow)"><small>Sep–Oct 2024</small><b>Season 2</b><span>The court case · Yellow wins</span></a>
+      <a href="#mini1" class="mini" style="--c:var(--green)"><small>Jan 2025</small><b>Mini 1</b><span>New blood · Green wins</span></a>
+      <a href="#s3" style="--c:var(--red)"><small>Apr 2025</small><b>Season 3</b><span>The carry · Red wins by $8</span></a>
+      <a href="#mini2" class="mini" style="--c:var(--blue)"><small>May 2025</small><b>Mini 2</b><span>Flow arrives · Blue wins</span></a>
+      <a href="#s4" style="--c:var(--yellow)"><small>Oct–Nov 2025</small><b>Season 4</b><span>Isolation · Yellow wins</span></a>
+      <a href="#mini3" class="mini" style="--c:var(--yellow)"><small>Jan–Feb 2026</small><b>Mini 3</b><span>Freaky T · Yellow wins</span></a>
+      <a href="#s5" style="--c:var(--green)"><small>Mar 2026</small><b>Season 5</b><span>The curse breaks · Green wins</span></a>
+      <a href="#s6" style="--c:var(--yellow)"><small>Jul 2026</small><b>Season 6</b><span>Summer Camp of Hell · Spades win</span></a>
+      <a href="#rookies" class="mini" style="--c:var(--red)"><small>Aug 2026</small><b>Rookies</b><span>The scouting class · Jokers win</span></a>
+      <a href="#s7" style="--c:var(--pink)"><small>Nov 2026</small><b>Season 7</b><span>Season of Ruin · Hearts win</span></a>
+      <a href="#jj" class="mini" style="--c:var(--orange)"><small>Dec 2026</small><b>Jingle Jam</b><span>Charity · Jacks win</span></a>
+      <a href="#next" class="mini" style="--c:var(--gold)"><small>Jan 2027</small><b>Rookies 2</b><span>8 teams · coming up</span></a>
+    </div>
+  </div>
+  <div class="wrap reveal">
+    <p style="font-size:15px;color:var(--muted)">A quick note on what counts. The seven main seasons are the official ("canon") history. The Mini seasons and Rookies are smaller spin-offs for newer creators. McSolsy has said all the members agree the Minis don't count as real wins, comparing them to little league next to the big leagues. They're still covered here, because a lot of today's biggest names got their start in them.</p>
+  </div>
+</section>
+
+<!-- ================= SEASON 1 ================= -->
+<section id="s1" class="chap">
+  <div class="wrap reveal">
+    <div class="chap-num">CHAPTER 1</div>
+    <div class="chap-head"><h2>Season 1: The Experiment</h2></div>
+    <div class="chap-meta"><span>Feb 23 – Mar 1, 2024</span><span>4 teams · 22 players</span><span>7 days</span><span>Winner: <b style="color:var(--blue)">Blue</b></span></div>
+    <p class="lead">Before the tiers, before the card-suit team names, and before anyone knew how bad this would get, Money SMP started as a simple idea. McSolsy put a group of creators on a server and told them the richest team at the end would take the money home.</p>
+    <p>Teams were built with a player auction. Four captains, <b>Fantst</b>, <b>ClownPierce</b>, <b>Epaxial</b> and <b>Derapchu</b>, bid between $1 and $200 on players as they came up. Rosters kept shifting during the week because of schedules and balancing, so even the wiki admits Season 1's teams are a little messy. These are the best records that exist.</p>
+    <div class="teams" data-teams="s1"></div>
+
+    <div class="days">
+      <div class="day"><h5>Days 1–2 · Red sets the pace</h5><p>Red, built around ClownPierce, jumped out to the early lead. The first event was an auction of mystery shulker boxes that went for around $175 each, followed by King of the Hill, a battle royale worth $215. Tai_ showed up late to find his Blue team in last place, joined King of the Hill anyway, and helped Blue win it. Red still ended the first day on top, with Pink in last.</p></div>
+      <div class="day"><h5>Day 3 · VIPs and a broken rule</h5><p>Day 3 brought VIP Protection, with Hannahxxrose, Skeppy, LuckyMixx and Dr Donut brought in as the VIPs each team had to keep alive. This is also the day ClownPierce killed Baablu and Tyrad while they were AFK, which broke the server rules. Baablu resigned from the event over it and FlameFrags replaced him. The daily Capture the Flag on a 500 by 500 block map went to Blue for $200, and Blue moved into first.</p></div>
+      <div class="day"><h5>Day 4 · The first fine</h5><p>Blue got hit with a $50 fine for cross-teaming with Pink, and the money was split between Red and Green. The boss fight event that day ended in an argument over which team actually killed which boss, so the admins gave Pink and Blue $150 each and Red $50.</p></div>
+      <div class="day"><h5>Day 5 · Green's perfect day</h5><p>Players got to bet money on sword duels picked by the admins. Green went on a flawless run, won its duels, placed smart bets, and closed a big part of the gap on Blue.</p></div>
+      <div class="day"><h5>Day 6 · The dragon</h5><p>The finale was a modded ender dragon fight in a huge arena, where teams earned money for killing the dragon and escaping the End with the egg. Blue killed the dragon and took the first Money SMP title with $1,664.</p></div>
+    </div>
+
+    <div class="standings" data-st="s1"></div>
+
+    <div class="box dark">
+      <h4>The ugly side of Season 1</h4>
+      <p><b>Everyone against Clown.</b> Lomedy and Epaxial appeared to have a secret alliance. Epaxial even warned Lomedy about a bounty on ClownPierce before the admins announced it. That turned into a cross-team alliance against the whole Red team, mostly because of how dangerous ClownPierce's reputation already was. This is the first time the server ganged up on him, and it would not be the last.</p>
+      <p style="margin:0"><b>The admin accident.</b> McSolsy accidentally left LuigiToan with operator powers, which let him spawn in gear for Pink. It didn't help at all, because Pink still finished dead last. That's a perfect preview of the next two years of Luigi's life.</p>
+    </div>
+
+    <div class="box turn"><h4>Why it matters</h4><p style="margin:0">Season 1 set up every main character. ClownPierce was already the villain everyone teamed against, LuigiToan was already losing, Moretingz and BryTheGuy picked up their first win on Blue, and Kantje (the final player added) started a run where he'd play every main season.</p></div>
+
+    <div class="vids">
+      <div class="vid" data-id="ZotFRMb5wpI" data-who="Epaxial · Blue (winners)" data-title="I Conquered Minecraft's $5000 Tournament"></div>
+      <div class="vid" data-id="MoJMgSLfVAk" data-who="Moretingz · Blue (winners)" data-title="Winning $5000 Against Minecraft Cheaters"></div>
+      <div class="vid" data-id="IBjSpt7F1SE" data-who="LuigiToan · Pink (last)" data-title="I Joined the Money SMP"></div>
+      <div class="vid" data-id="OTU5pEjQjKc" data-who="JustKaboodle · Red" data-title="Scamming Youtubers Out Of REAL Money With Minecraft"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SEASON 2 ================= -->
+<section id="s2" class="chap">
+  <div class="wrap reveal">
+    <div class="chap-num">CHAPTER 2</div>
+    <h2>Season 2: Greed on Trial</h2>
+    <div class="chap-meta"><span>Sept 27 – Oct 2, 2024</span><span>4 teams of 4</span><span>7+ days</span><span>Winner: <b style="color:var(--yellow)">Yellow</b></span></div>
+    <p class="lead">If Season 1 was the experiment, Season 2 is the season that decided what Money SMP would become. It had a cheating scandal, an actual courtroom trial held inside the game, and the most dominant win in the server's history.</p>
+    <p>The captains this time were Hannahxxrose, JustKaboodle, Wyll and Quakitus. Tiers weren't official yet, so the lineup below uses the wiki's best guess. Base hunting got serious in this season too. Players started finding bases by watching the entity counter in the F3 debug screen, and FerreMC and ClownPierce found the most.</p>
+    <div class="teams" data-teams="s2"></div>
+
+    <div class="days">
+      <div class="day"><h5>Day 2 · Lockout Bingo and the first leak</h5><p>The first event was Lockout Bingo, where teams race to finish tasks while a geared hunter chases them. Blue got its hands on inside information about the event and prepared for it early. When the admins found out, Blue's punishment was brutal. They got a much better hunter, Sharpness, and only 3 minutes to prepare while everyone else got 15. Red won the event for $300, Yellow got $150, Green $100, and Blue walked away with nothing.</p></div>
+      <div class="day"><h5>Day 3 · The BlockWars scandal</h5><p>Money SMP teamed up with BlockWars for a $500 minigame tournament built on parkour and movement. Blue dominated it, and that's exactly what got them caught, because JustKaboodle's scores and gameplay came under investigation. The full story is in the box below. This was also the day of a split-or-steal challenge between Hannahxxrose and LuigiToan, and they both chose steal, so neither got anything.</p></div>
+      <div class="day"><h5>Day 4 · Gladiators</h5><p>Gladiators, the server's signature event, came back with full team sword fights instead of 1v1s. Green won it, followed by Red, Yellow and Blue.</p></div>
+      <div class="day"><h5>Day 5 · VIP Protection, again</h5><p>Each team got a VIP plus a "swap" item meant to trade places with them in an emergency (it didn't really work). The admins accidentally stocked the chests with enchanted golden apples instead of regular ones, so those had to be banned on the spot. Blue won $300, Green $200, Red $100, and Yellow got nothing.</p></div>
+      <div class="day"><h5>Day 6 · Nowhere to hide</h5><p>Everyone was forced out of their bases, banned from logging off, and given trackers that pointed to every other player. Kills were worth $30 instead of $10. Green tried something wild by hiding underground beneath an ocean monument. It worked for a while, until the deaths piled up and their base got raided anyway.</p></div>
+      <div class="day"><h5>Day 7 · Players vs. the community</h5><p>The finale put the players up against hunters from the Minecraft community. There were three levels, each with richer loot, better-geared hunters, and no going back once you entered. The smart play was to grab everything you could on each level and stay alive as long as possible.</p></div>
+    </div>
+
+    <div class="box dark">
+      <h4><span class="badge b-official">Official ruling</span>The Kaboodle trial</h4>
+      <p>After Blue won the BlockWars tournament, Money SMP held a court trial in front of a jury of staff. The case against JustKaboodle was that someone else had been playing on her account. The evidence brought up was that the voice didn't match her normal speech patterns, the account was on Lunar Client, the ping was different, and there were screenshots of attempts to bribe players into sabotaging their own teams for money. Wyll and Kantje were two of the three main prosecutors.</p>
+      <p>Kaboodle defended herself by pointing to a speech disorder, saying she had trained hard before the season, and arguing the person she supposedly bribed couldn't be trusted. The jury found her guilty unanimously. Blue lost the $500 prize, and Green got a $100 bonus for its work building the case. Kaboodle never played Money SMP again and is now listed as a former member.</p>
+      <p style="margin:0;font-size:15px;color:var(--muted)">The wiki itself warns that fans never get the full context behind rulings like this, and it asks people not to send hate to anyone involved. That's worth keeping in mind for every scandal in this history.</p>
+    </div>
+
+    <p>Through all of that, the Yellow team of <b>FerreMC</b>, <b>Moretingz</b>, <b>Quakitus</b> and <b>Kantje</b> just kept stacking money. They finished with <b>$4,068</b>, well over a thousand dollars ahead of second place. Nobody has come close to that total since, and it's the biggest blowout in Money SMP history.</p>
+    <div class="standings" data-st="s2"></div>
+    <div class="awards" data-aw="s2"></div>
+    <p>Look at that last award. LuigiToan was named the season's <b>Biggest Disappointment</b>, his first of three in a row. Keep that in mind, because it pays off later.</p>
+
+    <div class="vids">
+      <div class="vid" data-id="4PLmfcRfgqw" data-who="LuigiToan · Green" data-title="I Almost Stole $10,000 from his Server"></div>
+      <div class="vid" data-id="_CcN3RqLB4M" data-who="YaBoiTae · Blue" data-title="I Conquered A $10,000 Civilization"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MINI 1 ================= -->
+<section id="mini1" class="chap interlude">
+  <div class="wrap reveal">
+    <span class="tag">INTERLUDE · SPIN-OFF</span>
+    <h2>Mini Season 1: The Farm System</h2>
+    <div class="chap-meta"><span>Jan 23 – 26, 2025</span><span>4 teams</span><span>4 days · 2000×2000 map</span><span>Winner: <b style="color:var(--green)">Green</b></span></div>
+    <p>Money SMP's first spin-off was a faster, four-day version on a much smaller map, meant to give newer creators a shot. Each team got a coach from the main cast: Taejon, Kantje, Epaxial and BryTheGuy. Officially it was a rerun of the Season 2 format.</p>
+    <div class="teams" data-teams="mini1"></div>
+    <p>The captains were Aikenation, RecallingMan, Wyll and AiroKun. AiroKun spent so much at the auction that his team started with only $8 each, which meant anyone who died before earning money would be out of the event. Players could also gamble on coin flips and earn money by protecting cats for half an hour.</p>
+    <p>Blue nearly swept Gladiators. On Day 3, Green looted a mace from a hidden chest, and Wyll used it to take over the Protect the President event, where FerreMC, Ogmoe, LuckyMixx and LuigiToan played the presidents. The finale was the classic modded dragon fight with a twist. After the dragon died, the only way to escape the End was to kill <b>ClownPierce</b>, who was holding the egg. Wyll's Green team won it all.</p>
+    <div class="box turn"><h4>Why it matters</h4><p style="margin:0">Mini 1 is the start of Wyll's run. He came in after a last-place finish in Season 2 and won this, and then he wouldn't lose a season again until Season 6. It also introduced AiroKun and Jysq, who'd become main-cast regulars.</p></div>
+    <div class="vids"><div class="vid" data-id="Mb8CwiXNbsw" data-who="Wyll · Green (winners)" data-title="Clutching a $10,000 Minecraft SMP"></div><div class="vid" data-id="0dCxdQ-x7JI" data-who="ClownPierce · playing a Mini finale boss" data-title="I Was the FINAL BOSS!"></div></div>
+  </div>
+</section>
+
+<!-- ================= SEASON 3 ================= -->
+<section id="s3" class="chap">
+  <div class="wrap reveal">
+    <div class="chap-num">CHAPTER 3</div>
+    <h2>Season 3: The Fattest Carry</h2>
+    <div class="chap-meta"><span>Apr 15 – 19, 2025</span><span>4 teams of 5</span><span>5 days · first custom map</span><span>Winner: <b style="color:var(--red)">Red</b> by $8</span></div>
+    <p class="lead">Season 3 is the one McSolsy calls his favorite, because it felt like going to war. It also has the closest finish in Money SMP history and the best comeback story the server had seen up to that point.</p>
+    <p>This was the first season with official tiers and a custom-built map. The auction flipped the power around too, because the lowest tiers did the bidding and bought their own teammates. McSolsy played for the first time as an F tier on Red, which put the server's owner at the very bottom of his own tier list. Daily egg hunts gave $50 to the team that found the most eggs, and every kill was worth $10.</p>
+    <div class="teams" data-teams="s3"></div>
+
+    <div class="days">
+      <div class="day"><h5>Day 1 · Totems</h5><p>Players chased totem quests in every biome, each one asking for a specific set of items in exchange for money. Red led after the first day and Yellow was in last.</p></div>
+      <div class="day"><h5>Day 2 · Capture the Flag returns</h5><p>This time, holding the flag made you glow and slowed you down, so defending your carrier mattered more than anything. Yellow won and Red came in last.</p></div>
+      <div class="day"><h5>Day 3 · Raze the Castle</h5><p>A brand-new event had teams push a battering ram up to a castle, smash the doors, and race through a maze to plant their flag at the top. Red and Green tied and got $300 each. Yellow finished the day in first with $1,300. Day 3 also gave us one of the server's classic lines. While ClownPierce was tearing apart the base of Blue's leader, he said about LuigiToan, "Luigi doesn't learn."</p></div>
+      <div class="day"><h5>Day 4 · Easter Sunday in hell</h5><p>In classic Money SMP fashion, they scheduled VIP Protection and Gladiators on Easter Sunday, which pretty much killed anyone's plans to see their family. Blue won VIP Protection. Gladiators got a new format where each player could only fight 5 times out of 8 duels, which made picking who fights a real strategy. Green won that. At the end of the day the standings were Green $2,013, Yellow $1,872, Blue $1,805, and <b>Red in last at $1,654</b>.</p></div>
+      <div class="day"><h5>Day 5 · The carry</h5><p>The finale was another fight through waves of hunters with better and better gear, worth $350 on top of everything you picked up along the way. At the top level it turned into a team deathmatch where the last team standing took the big prize. With this many players there was so much money on the table that last place could still win it all, and ClownPierce put the entire Red team on his back to do it. ChuckNasty summed it up afterward by calling it one of the fattest carries you'll ever see.</p></div>
+    </div>
+
+    <div class="chart"><h4>Red came back from last place</h4><canvas id="ch-s3"></canvas></div>
+    <div class="standings" data-st="s3"></div>
+    <p>Red won by <b>eight dollars</b>. Yellow, with Arcn, Moretingz and Kantje, finished with $2,181 against Red's $2,189. Only $163 separated first place from last place. No Money SMP season has ever been closer.</p>
+    <div class="awards" data-aw="s3"></div>
+
+    <div class="box turn"><h4>The birth of the Trio</h4><p style="margin:0">This is the season ClownPierce, McSolsy and BryTheGuy started calling themselves the iconic trio. McSolsy later said the F tier owner's job in fights was to keep the bottom-tier players alive so ClownPierce could do damage, and he claims Clown dropped in fights much less in Seasons 3 and 4 because of it. The official leaderboard backs him up in a funny way. McSolsy, the F tier, was the top individual earner of Season 3 with $749, just ahead of ClownPierce's $689. This is also where ChuckNasty joined, won immediately, and was ranked dead last individually among the winners. More on him later.</p></div>
+
+    <div class="vids">
+      <div class="vid" data-id="WYgA9isFFtQ" data-who="ChuckNasty · Red (winners)" data-title="How I accidentally won the most BRUTAL minecraft event ever"></div>
+      <div class="vid" data-id="Hj_5JNqD5GQ" data-who="Arcn · Yellow (lost by $8)" data-title="Stealing $2,181 From Minecraft Youtubers"></div>
+      <div class="vid" data-id="StkwTPaCIyw" data-who="LuigiToan · Blue (last)" data-title="How I SURVIVED the Money SMP"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MINI 2 ================= -->
+<section id="mini2" class="chap interlude">
+  <div class="wrap reveal">
+    <span class="tag">INTERLUDE · SPIN-OFF</span>
+    <h2>Mini Season 2: Enter Flowtives</h2>
+    <div class="chap-meta"><span>May 21 – 25, 2025</span><span>4 teams</span><span>Rerun of S3 with custom bosses</span><span>Winner: <b style="color:var(--blue)">Blue</b></span></div>
+    <p>Mini 2 matters because of who showed up. <b>Flowtives</b>, one of the best PVP players in Minecraft, and <b>InProper</b> both made their debut on the same Blue team, coached by AiroKun. The coaches this time were Knapp, Arcn, McSolsy and AiroKun.</p>
+    <div class="teams" data-teams="mini2"></div>
+    <p>The first day was messy. Green jumped Blue early and still came out of the fight with less money. A Lunar Client bug let players see names while someone was crouching, and Flowtives used it without realizing it was a bug. It was also still legal to put armor on an AFK player with a dispenser, which can make them "fair game" to kill. InProper used that trick in a raid on Red and killed Honeydewmelon with it. Then FadePoint sold the location of Red's base to Blue. It came out that he got the location by streamsniping, so Red got their gear refunded and FadePoint was fined, but he was allowed to stay.</p>
+    <p>Blue won with $1,514. Flowtives celebrated by tweeting that he'd been traumatized by the other team, and that every time he closed his eyes he saw Falconu and Naparizel digging down on him for the 13th time in three days. CoinMonke also subbed in for Flow for part of Day 2, because Flow had to go to prom.</p>
+    <div class="standings" data-st="mini2"></div>
+    <div class="vids"><div class="vid" data-id="YK9884purWk" data-who="Flowtives · Blue (winners)" data-title="I Stole Money from Minecraft Youtubers"></div></div>
+  </div>
+</section>
+
+<!-- ================= SEASON 4 ================= -->
+<section id="s4" class="chap">
+  <div class="wrap reveal">
+    <div class="chap-num">CHAPTER 4</div>
+    <h2>Season 4: The Season of Isolation</h2>
+    <div class="chap-meta"><span>Oct 28 – Nov 2, 2025</span><span>5 teams of 6</span><span>Break day Oct 31</span><span>Winner: <b style="color:var(--yellow)">Yellow</b></span></div>
+    <p class="lead">Season 4 grew the server from four teams to five, with one player from each tier on every team. That's the format Money SMP still uses. The new idea was isolation. Each day one tier got pulled out into its own mini-event to earn extra money for its team.</p>
+    <p>Egg hunts happened every day for $3 an egg, and the prize money for main events kept going up as the week went on. The S tiers picked their teams in an auction. Two moments from that auction became legend. ClownPierce and IamStormz both bid $200 for McSolsy, which forced a live bidding war that Clown won at $250. Then there was a tied bid for ChuckNasty between ClownPierce and AiroKun, which got settled with a duel. Airo won, and Chuck was not happy about where he ended up.</p>
+    <div class="teams" data-teams="s4"></div>
+
+    <div class="days">
+      <div class="day"><h5>Day 2 · S tiers alone</h5><p>Every S tier was sent into a separate world to prepare, then got hunted by another team. Arcn covered his area in traps, LuigiToan built tricky ice blocks, ClownPierce and AiroKun dug tunnel networks, and IamStormz just fought and ran. Yellow won $300. Then, in perfect Money SMP timing, Minecraft's login servers went down that same day, so any S tier who logged off during prep couldn't get back in. The wiki points out that surely nobody would make that mistake. LuigiToan made that mistake. This was also the day Green built the first-ever Nether base, and of course they built it right at the world border.</p></div>
+      <div class="day"><h5>Day 3 · Mob Mania goes wrong</h5><p>Players were stuck in adventure mode and had to kill a series of extremely tough mobs. The admins tested the mobs on Normal difficulty, but the server runs on Hard. Players got wiped out early and had to sit and watch their items despawn on the ground. Pink won. The A tiers also played Juggernauts, where each one got a 20-second head start before being hunted. Blue won that, and Pink led the season after Day 3.</p></div>
+      <div class="day"><h5>Day 4 · Bows and Gladiators</h5><p>The D and F tiers played One in a Quiver, a bow battle royale where your killer's death revives you, and Yellow won it. Then Green won Gladiators. Yellow went into the finale in first place.</p></div>
+      <div class="day"><h5>Day 5 · The coin deathmatch</h5><p>Every team spawned on a giant money coin and was told only one team could leave. The fight lasted more than two hours, with walls of crafting tables, a flooded arena (until BumpyJake drained it), and teams sniping each other with bows because nobody wanted to get close. Chat had to be muted an hour in because teams were openly coordinating who to target. Yellow killed 13 players, and Arcn, Greninja and Wyll were the last ones standing. LuigiToan died holding two enchanted golden apples he never ate.</p></div>
+    </div>
+    <div class="standings" data-st="s4"></div>
+    <div class="awards" data-aw="s4"></div>
+    <p>Greninja won Money SMP in his very first season. Wyll got his second win in a row (counting Mini 1). LuigiToan got his <b>third straight Biggest Disappointment award</b>, after finishing fourth or worse for the fourth season in a row.</p>
+
+    <div class="box rumor">
+      <h4><span class="badge b-claim">Accusation</span>Did Pink hand Yellow the win?</h4>
+      <p>In the finale, Pink went all in on Blue and kept avoiding Yellow, even when they were right next to each other. That gave Yellow time to save resources and even brew potions. The other teams accused Pink and Yellow of cross-teaming, and some players gave Pink credit for Yellow's win. Nothing was ever proven, and the wiki still says Yellow earned it with strategy and how dominant they were in the final fight.</p>
+    </div>
+    <div class="box rumor">
+      <h4><span class="badge b-claim">Claimed by McSolsy</span>The plan to frame Pink</h4>
+      <p>This is the wildest reveal in this history. In a later interview, McSolsy said Red spent Season 4 raiding bases while their owners were offline and making it look like Pink did it, so everyone would target Pink. According to him, it worked. Everyone called Pink terrorists, even though Red had raided just as many bases as Pink (five each) and took none of the heat. He also said Red would have won the finale if they'd sacrificed their bottom tier sooner and if Taejon hadn't died when he did. McSolsy calls that Red team the most balanced team the server has ever had, because they still finished second even after getting last in the finale.</p>
+      <p style="margin:0">Pink was clearly still upset in Season 5. McSolsy's winning speech that season included a line where he cursed out Pink for ruining his Season 4 speech.</p>
+    </div>
+
+    <div class="vids">
+      <div class="vid" data-id="tvriuJSITBE" data-who="Greninja · Yellow (winners)" data-title="Dominating Minecraft's Most Brutal SMP"></div>
+      <div class="vid" data-id="dX566r2k70E" data-who="Wyll · Yellow (winners)" data-title="How I Conquered the Money SMP"></div>
+      <div class="vid" data-id="aOyJ908lMOE" data-who="ChuckNasty · Blue (last)" data-title="Trying to survive on the most brutal Minecraft SMP as a noob"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MINI 3 ================= -->
+<section id="mini3" class="chap interlude">
+  <div class="wrap reveal">
+    <span class="tag">INTERLUDE · SPIN-OFF</span>
+    <h2>Mini Season 3: The Freaky T Incident</h2>
+    <div class="chap-meta"><span>Jan 29 – Feb 1, 2026</span><span>5 teams</span><span>Teams balanced in advance</span><span>Winner: <b style="color:var(--yellow)">Yellow</b></span></div>
+    <p>Mini 3 was the first event with no draft at all, since the admins balanced the teams ahead of time, and its finale was modeled on Season 1's ending. The event is remembered for one player, though.</p>
+    <div class="teams" data-teams="mini3"></div>
+    <div class="box dark">
+      <h4><span class="badge b-official">Official ruling</span>Freaky T</h4>
+      <p>Flowtives' Green team was in first by a big margin and looked set to win. Then their A tier, <b>MrTokeru</b>, got exposed for blatant cheating. He was using macros, and the wiki says it was most obvious in water fights, where the hitboxes are tiny and nobody should be landing hits that consistently. Tokeru was removed and replaced by Falconu, and Green was fined <b>$1,000</b>. Their chance at winning was gone, and they fell all the way to fourth with $867.</p>
+      <p style="margin:0">Flowtives turned the whole thing into a video titled "i CHEATED on this youtuber smp," and the wiki lists him as the most fined player in Money SMP history, partly because of this. Tokeru's nickname, "Freaky T," lived on because Flowtives and InProper kept bringing it up for months. The wiki doesn't link his socials, which it says is for the best interest of everyone involved.</p>
+    </div>
+    <p>InProper's Yellow team won with $1,525, giving him two Mini wins in two tries. Pink, with ElDeathly on it, finished with $227, which is the lowest team score in Money SMP history. Remember that, because ElDeathly's story turns around fast.</p>
+    <div class="standings" data-st="mini3"></div>
+    <div class="vids">
+      <div class="vid" data-id="7S4QoBHJhjM" data-who="Flowtives · Green" data-title="i CHEATED on this youtuber smp"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SEASON 5 ================= -->
+<section id="s5" class="chap">
+  <div class="wrap reveal">
+    <div class="chap-num">CHAPTER 5</div>
+    <h2>Season 5: The Curse Breaks</h2>
+    <div class="chap-meta"><span>Mar 3 – 8, 2026</span><span>5 teams of 6</span><span>"Season of Agony"</span><span>Winner: <b style="color:var(--green)">Green</b></span></div>
+    <p class="lead">The wiki describes Season 5 as the one where creators threatened to quit every session, streamed for hours in total silence, and raged over TNT minecarts. It also has the best ending of any season so far.</p>
+    <p>For the first time, there was no public auction. The admins set the teams before the season started, and the wiki says those balanced teams made it one of the most competitive seasons ever. Kill money started depending on tier ($40, $30 or $20), and a new daily event called Control Points (a hill that pays $50 if your team holds it for about 7 minutes) forced fights to happen every single day. It was also the last season that allowed "furnacing," a trick where you put items in a furnace, log off for a minute, and check how many smelted to tell if enemies were nearby. Moretingz sat this one out to handle owner duties, and CoinMonke had to leave halfway through for school, so Pinity took his spot.</p>
+    <div class="teams" data-teams="s5"></div>
+
+    <div class="days">
+      <div class="day"><h5>Day 1 · Gold rush</h5><p>Once the first Control Points opened two hours in, Kantje became the first casualty of the season. Blue grabbed three Control Points, an altar paid $50 for 25 diamonds, and a random event made trees drop golden apples. McSolsy later said LuigiToan ruined Day 1 for Green, and he put that line in his winning speech.</p></div>
+      <div class="day"><h5>Day 2 · Celebrity VIPs</h5><p>VIP Protection came back with big guest stars. Tubbo and TommyInnit were with Green, Teanakitten with Red, AllAspen with Yellow, Mitzefy with Blue, and Galaxushii with Purple. Since kills now cost real money, some teams (Purple and Green especially) chose to die to the world border rather than give an enemy their cash. After Day 2, Blue led with $1,265 and <b>Green was in last with $553</b>.</p></div>
+      <div class="day"><h5>Day 3 · Natural Disasters</h5><p>Waves of plagues, meteors, tornadoes, acid rain and orbital lasers hit the map, and halfway through, 22 disasters went off at once. Kill money was turned off, so most players just hid. Purple won it, and Blue still led the season.</p></div>
+      <div class="day"><h5>Day 4 · Gladiators and the gapple trick</h5><p>Yellow went undefeated in team fights, and Red's Greninja and Woocie went undefeated in their 2v2s. Purple caused controversy by dropping golden apples to each other in the middle of fights, which was technically allowed. Green won only 2 matches all event.</p></div>
+      <div class="day"><h5>Days 5–6 · Ace Hunt chaos</h5><p>Technical problems forced the admins to cram two days of events into one. In Ace Hunt, each team sent one player to prepare a hideout in creative mode and survive while another team hunted them. McSolsy died in the first 43 seconds after falling into his own trap. SB737 used silverfish and a wind charge potion to launch himself <b>more than a million blocks into the air</b>, and Arcn used a trick called "planetlording," where being partly tabbed out of the game let him float. The admins had approved both ahead of time, but the other players hated it because nobody could reach them. Arcn was eventually told to tab back in and fell to his death, and SB737 got teleported back to the ground. While all that was going on, Flowtives and LuigiToan each found an ancient city under the mountain and came out with enchanted golden apples that mattered a lot a few hours later.</p></div>
+    </div>
+
+    <div class="chart"><h4>The money race · Green was last going into the finale</h4><canvas id="ch-s5"></canvas></div>
+
+    <p>Going into the finale, <b>Green was in last place with $1,047</b>, more than $500 behind Purple. The finale started with a boss fight against the Puppet of Greed and then became a battle royale in an arena. For thirty minutes nobody moved. ClownPierce finally broke the standoff because a double-money bonus for the first kill and, according to the wiki, a DoorDash order motivated him, and he killed ChuckNasty for $80.</p>
+    <p>After that, Green took over. AiroKun got kill after kill. Green waited for the double-money timer to land on B tiers, broke Greninja's armor, and LuigiToan took the final kill. Green got 13 kills, and AiroKun, Wyll and LuigiToan were the last three alive. They went from last place to the title with <b>$1,907</b>.</p>
+    <div class="standings" data-st="s5"></div>
+    <div class="awards" data-aw="s5"></div>
+
+    <blockquote>"I have tried, I have suffered, and now I have won."<cite>LuigiToan, Season 5 victory speech</cite></blockquote>
+    <p>LuigiToan had played every season, finished fourth or worse four times in a row, and won Biggest Disappointment three straight years. He'd been demoted from S tier to A tier for this season. His speech talked about getting bullied for always building near the world border, having nightmares about base raids, and almost quitting because of how unhealthy his dedication to the server had gotten. His video about this season is called "Breaking a 2 Year Long Curse," and nothing in Money SMP history has a better payoff.</p>
+    <p>McSolsy's speech was just as memorable. He'd posted it on Twitter a week before the season, and everyone called him crazy. He read it word for word anyway. He said he'd broken "the Luigi curse," roasted every other team as a joke, called Flowtives his best friend, and dedicated the win to Trashy Pandius, the person who first trained him in PVP and took him from F tier to C tier. He also said he'd had anxiety and panic attacks on Day 1, to the point of throwing up, and thanked his team for carrying him through it. Then he ended it by yelling "BRING BACK THE TRIO!!"</p>
+    <div class="box rumor"><h4><span class="badge b-claim">Retirement</span>Kantje says goodbye (for now)</h4><p style="margin:0">Kantje gave a speech calling Season 5 his last. He said he'd lost Season 3 by just $8, thanked "the owners of the wheel," and described himself as the man trapped in eternal hell finally taking his last bow. He said he wasn't coming back for personal reasons. A few months later, he was the first player announced for Season 6.</p></div>
+
+    <div class="vids">
+      <div class="vid" data-id="I_dqTBDaXX4" data-who="LuigiToan · Green (winners)" data-title="Breaking a 2 Year Long Curse"></div>
+      <div class="vid" data-id="4po8ZGC65yk" data-who="SB737 · Red" data-title="I Joined a New SMP..."></div>
+      <div class="vid" data-id="nwhm0GU_XIA" data-who="Flowtives · Blue" data-title="never let a top player on a youtuber smp"></div>
+      <div class="vid" data-id="77xAA9gTNzk" data-who="YaBoiTae · Purple" data-title="I Found Every Minecraft Base..."></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SEASON 6 ================= -->
+<section id="s6" class="chap">
+  <div class="wrap reveal">
+    <div class="chap-num">CHAPTER 6</div>
+    <h2>Season 6: Summer Camp of Hell</h2>
+    <div class="chap-meta"><span>Jul 22 – 26, 2026</span><span>6 teams of 6 · first time</span><span>Sponsored by Karl Jacobs & Lunar Client</span><span>Winner: <b style="color:var(--yellow)">Yellow Spades</b></span></div>
+    <p class="lead">Season 6 is where Money SMP turned into the version people know now. There were six teams for the first time, each named after a playing card (Red Jokers, Yellow Spades, Green Clubs, Blue Diamonds, Purple Aces, Pink Hearts), 36 players, and Karl Jacobs doubling the winning prize.</p>
+    <p>The admins picked the teams and revealed them live to most of the players. Flowtives had become an owner by now. Kantje, who'd retired a few months earlier, was back. With six teams hunting each other instead of five, this became one of the most active base-hunting seasons ever. Yellow Spades had <b>all four</b> of its bases found and raided.</p>
+    <div class="teams" data-teams="s6"></div>
+    <div class="vids"><div class="vid" data-id="5GHqD9NHxqc" data-start="30" data-who="Official · Team reveal" data-title="Season 6 teams revealed live"></div></div>
+
+    <div class="days">
+      <div class="day"><h5>Day 1 · First blood and revenge</h5><p>After a 30-minute grace period, InProper got the first kill of the season on RoyalPear. In the Control Point fights, LuigiToan killed AiroKun's horse and Flowtives finished Airo off. Then Blue jumped them and Luigi forgot to splash fire resistance, which got him killed. Taejon found Yellow's base, and Flowtives got revenge by finding Pink's base. Moretingz found Purple's base, and Yellow killed Bormethius and raided it.</p></div>
+      <div class="day"><h5>Day 2 · Titans</h5><p>Every team's F tier got turned into a giant Titan with powers like a warden blast and the ability to mine huge areas at once. Each Titan hunted a different team through a city map for 30 minutes. 5up wiped out all of Purple in the first five minutes. On Pink, Mugm survived alone until time ran out and won it for his team. ChuckNasty, playing Yellow's Titan, took out the entire Red team. In a team fight later that day, Chuck also got the <b>first player kill of his whole Money SMP career</b>, on Kantje, in his fourth season. A random event called Opposite Day also flipped kill money, so low tiers were worth the most. Yellow finished Day 2 in first and never gave up the lead.</p></div>
+      <div class="day"><h5>Day 3 · Blue chooses lava</h5><p>Blue's base had been found and raided so many times that they showed up to Natural Disasters with no gear at all. Instead of dying to someone for money, the whole team jumped into lava in the first 30 seconds. Green won the event. That night's mystery shulker auction got weird. LuigiToan bought three boxes for Yellow, and Pink spent $151 on a "Fireplace" box full of fire resistance gear.</p></div>
+      <div class="day"><h5>Day 4 · Random-kit Gladiators</h5><p>The 2v2s used random kits like Axe, Baby, Bow, Creeper and Early SMP. Green won with 17 points, Yellow had 16, and the Red Jokers scored 0 points in team fights. They actually won their first match against Pink, but it got replayed because Wyll was lagging, and Pink won the rematch.</p></div>
+      <div class="day"><h5>Day 5 · Dragon eggs</h5><p>The rebuilt finale had capture points first, then nine dragon eggs to carry to a central portal for $75 each. Only eight counted, because one egg was bugged, and of course it was the one Moretingz delivered. Zakarious got the most kills in the finale with six. Green lost only one player all finale. Pink died 18 times.</p></div>
+    </div>
+
+    <div class="chart"><h4>The money race · Season 6</h4><canvas id="ch-s6"></canvas></div>
+    <div class="standings" data-st="s6"></div>
+    <p>Yellow Spades won by just $59 over Green. Moretingz became the first player ever to win three seasons. LuigiToan won <b>back-to-back titles</b>, and his video for the season is called "I Spent 2 Years Wanting this Team." Flowtives led everyone in money with $556 and 15 kills, and his video for the season is titled, simply, "I Never Die." ElDeathly, whose team had the lowest score in history back in Mini 3, was named the Season MVP.</p>
+    <div class="awards" data-aw="s6"></div>
+
+    <div class="box dark"><h4>The bottom of Season 6</h4><p style="margin:0">Pink Hearts finished last with $617, and four players ended the season with exactly $0: Bormethius, IamStormz, YaBoiTae and Dtowncat. Taejon, who'd played every season without a win, became only the second person after LuigiToan to win Biggest Disappointment. ClownPierce had his roughest season yet, finishing with 0 kills, 3 deaths, and $189, ranked 24th of 36. He'd be moved down to B tier for Season 7. Jojosolos got subbed out for Knapp on Day 2 after her base got raided three times in a row.</p></div>
+
+    <div class="vids">
+      <div class="vid" data-id="54AdKeH-B3o" data-who="LuigiToan · Yellow Spades (winners)" data-title="I Spent 2 Years Wanting this Team"></div>
+      <div class="vid" data-id="JV41e67SDVQ" data-who="Flowtives · Yellow Spades (winners)" data-title="I Never Die."></div>
+      <div class="vid" data-id="qiIPDkgx6E4" data-who="SB737 · Red Jokers" data-title="I Built Minecraft's Most OP Player Tracker"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ROOKIES ================= -->
+<section id="rookies" class="chap interlude">
+  <div class="wrap reveal">
+    <span class="tag">INTERLUDE · SPIN-OFF</span>
+    <h2>Rookies: The Scouting Combine</h2>
+    <div class="chap-meta"><span>Aug 26 – 30, 2026</span><span>6 teams of 6</span><span>Same events as S6</span><span>Winner: <b style="color:var(--red)">Red Jokers</b></span></div>
+    <p>Rookies worked like the NBA combine. It was a full five-day season for new players, using the same events as Season 6 so everyone could prepare, and the main roster was watching to see who deserved a spot. It worked, because sweatgod, unixn, ItzRealMe, TryH4rdd, Only_A_Squid, scotteh, Fymada and Aramori all ended up playing in Season 7.</p>
+    <div class="teams" data-teams="rookies"></div>
+    <p>sweatgod captained the Red Jokers to the title with $2,054 and won MVP. The best story was PikaTM, a Season 2 player who only got in because Quakitus dropped out. He ended up making the most money of anyone with $684 and won Smartest Player. Pinity won Best Captain even though his team finished fourth. Graybytheway finished the whole season with $3.</p>
+    <blockquote>"NO WE'RE ON THE ICE RIVER, APES."<cite>sweatgod, Rookies</cite></blockquote>
+    <div class="standings" data-st="rookies"></div>
+    <div class="awards" data-aw="rookies"></div>
+    <div class="vids"><div class="vid" data-id="3XVDA0Ra_ko" data-who="Pinity · Pink Hearts" data-title="I Dominated a Sweaty Minecraft SMP"></div></div>
+  </div>
+</section>
+
+<!-- ================= SEASON 7 ================= -->
+<section id="s7" class="chap">
+  <div class="wrap reveal">
+    <div class="chap-num">CHAPTER 7</div>
+    <h2>Season 7: The Season of Ruin</h2>
+    <div class="chap-meta"><span>Nov 4 – 8, 2026</span><span>6 teams of 6</span><span>Monuments · new CTF · new maps</span><span>Winner: <b style="color:var(--pink)">Pink Hearts</b></span></div>
+    <p class="lead">By Season 7, Money SMP was big enough to roll out its roster like a draft. The S and A tiers were announced on September 19, B and C on September 27, D and F on October 4, and the teams on October 10. Every player got an announcement video made by another creator. FerreMC made ClownPierce's, Woocie made Moretingz's, Hannahxxrose made Ghostiefruit's, and Epaxial made Knapp's.</p>
+    <p>The roster looked very different. ClownPierce, the most feared player in the server's history, was now a <b>B tier</b>. Epaxial skipped the season for his last year of electrical engineering. Knapp had to drop out with a knee injury, so _Brinkz replaced him. The Rookies graduates were all over the lineup. The new daily event was <b>Monuments</b>, which were tier-locked buildings scattered around the map with loot inside and either a capture point or a boss to beat. Each one paid $25 and opened a gold vault.</p>
+    <div class="teams" data-teams="s7"></div>
+
+    <div class="days">
+      <div class="day"><h5>Day 1 · A zombie and a statement</h5><p>AiroKun, one of the scariest S tiers ever, was the first death of Season 7, and it was to a <b>zombie</b>. Flowtives got the first player kill on Wyll. Pink Hearts became the first team to capture a Monument.</p></div>
+      <div class="day"><h5>Day 2 · Gladiators</h5><p>Gladiators moved to Day 2, and Purple Aces won it with 16 points. Green had 15, Red 13, Pink 12, Blue 11, and Yellow 8.</p></div>
+      <div class="day"><h5>Day 3 · Capture the Flag, rebuilt</h5><p>The new version had teams carry flags between Monuments for $75 per delivery. Green Clubs delivered the most with three, Purple and Blue had two each, and Yellow and Pink had one each.</p></div>
+      <div class="day"><h5>Day 4 · Titans, round two</h5><p>Titans came back on a new map, and Yellow Spades won it with 14 points. Pink was second with 10, and Pink's Titan, notbogur, played a big part in that.</p></div>
+      <div class="day"><h5>Day 5 · Escape with the egg</h5><p>The finale had three stages. First was a capture-point stage, where Red grabbed four of the six points for $75 each. Then came the Egg Escape. Players had two and a half minutes to grab an egg from the middle of the map and escape with it while glowing and slowed down. Each egg was worth $75 plus a bonus based on the carrier's tier, and anyone who escaped became a spectator and couldn't talk to their team. Blue and Pink each got three eggs out, Red and Purple got two, and Yellow and Green got none. The last stage was Hardcore mode with double kill money, no respawns, and a world border closing in on the center. Since there was no border until that last stage, some players jumped into the void on purpose to get out of fights.</p></div>
+    </div>
+    <div class="standings" data-st="s7"></div>
+    <p>Pink Hearts took the title with $1,733. In Season 6, the Pink Hearts finished last with $617, and one season later the same colors were on the champions. Flowtives won his <b>second straight title</b> and the MVP award, with a season-high 16 kills. scotteh, a Rookies graduate, became the only player in the whole season who <b>never died</b>, and Kunzy only got him after the season ended. Ghostiefruit, who had played every main season since Season 3, finally won, and her reaction on Twitter was just "we won :')".</p>
+    <div class="awards" data-aw="s7"></div>
+    <div class="box dark"><h4>The other side of Season 7</h4><p style="margin:0">Moretingz, the winningest player in Money SMP history, finished with 1 kill, 7 deaths and <b>$0</b>, ranked 35th of 36 (he was still voted onto the Fantasy League All-Star team). ClownPierce ended at 27th with $103. InProper won Best Leader even though his Purple Aces finished last. Taejon won Biggest Disappointment again even though <b>he didn't play in the season</b>. And sidefall died more than anyone, between 15 and 19 times depending on which wiki you check.</p></div>
+    <div class="vids"><div class="vid" data-id="W-s-rW05mUE" data-who="Fan compilation · Pink Hearts (winners)" data-title="Flowtives All Kills &amp; Deaths · Season 7"></div></div>
+  </div>
+</section>
+
+<!-- ================= JINGLE JAM ================= -->
+<section id="jj" class="chap interlude">
+  <div class="wrap reveal">
+    <span class="tag">SPECIAL EVENT · CHARITY</span>
+    <h2>Money SMP × Jingle Jam</h2>
+    <div class="chap-meta"><span>Dec 8, 2026 · 2–8 PM EST</span><span>8 teams of 6</span><span>6 hours</span><span>Winner: <b style="color:var(--orange)">Orange Jacks</b></span></div>
+    <p class="lead">For once, the greed went to a good cause. Money SMP joined Jingle Jam, the yearly charity event started by the Yogscast, for a six-hour sprint with every donation going to SpecialEffect, a charity that helps people with physical disabilities play video games.</p>
+    <p>Two new teams were added for it, the <b>Orange Jacks</b> and the <b>Cyan Queens</b>, bringing the total to eight. Viewers could trigger donation incentives that gave players gear, including maces. Crafting recipes were also changed so players could gear up fast enough for a six-hour game. The official Money SMP fundraising page shows <b>£74,986.75</b> raised toward an £80,000 goal, and the newer wiki lists a final total of £76,666.75. Either way it's more than $95,000.</p>
+    <div class="teams" data-teams="jj"></div>
+    <div class="standings" data-st="jj"></div>
+    <p>Flowtives won again with the Orange Jacks, his third straight win after Seasons 6 and 7, and he put up the most absurd stat line in server history: <b>57 kills and 3 deaths</b> in under seven hours. Wyll had 30 kills and became the only player in the event who never died. On the other end, Infume died more than 35 times, and the Cyan Queens finished last with AiroKun and InfamousJJ both ending at $0. LushDVD was the event's first death, from fall damage after getting hit with levitation, and InProper got the first kill.</p>
+  </div>
+</section>
+
+<!-- ================= NEXT ================= -->
+<section id="next" class="chap">
+  <div class="wrap reveal">
+    <div class="chap-num">WHERE WE ARE NOW</div>
+    <h2>What's next: Rookies 2</h2>
+    <p><b>Rookies 2</b> starts <b>January 27, 2027</b> and will be the first Money SMP season with <b>eight teams</b>, carrying over the Orange Jacks and Cyan Queens from Jingle Jam. The rosters haven't been posted yet. Money SMP also runs a year-round private server called Money SMP 24/7 for its members, and that server once showed up on a billboard as the prize in a MrBeast challenge.</p>
+    <p>Here's the big picture so far. The first era (Seasons 1 to 3) belonged to the founders, meaning Moretingz, ClownPierce, BryTheGuy and McSolsy. The middle era (Seasons 4 and 5) belonged to the trio of Wyll, AiroKun and LuigiToan. The current era belongs to Flowtives. The next part of this page covers who matters most and why.</p>
+  </div>
+</section>
+
+<!-- ================= LEGENDS ================= -->
+<section id="legends" class="chap" style="background:radial-gradient(ellipse at top,#16301f,#0d0f0c 70%)">
+  <div class="wide reveal">
+    <div class="chap-num">HALL OF LEGENDS</div>
+    <h2>History couldn't be told without them</h2>
+    <p class="lead" style="max-width:820px">These are the people the story actually runs through, ordered by how much they shaped Money SMP, not just by wins. Every title is the kind of label you'd hear in an NBA debate, and every card ends with what the server would look like without that person. "Avg finish" counts only the seven main seasons, so 1.0 would mean winning every time.</p>
+    <div class="legends">
+
+      <div class="card"><div class="rank">1</div>
+        <div class="top"><img data-ign="ClownPierce" alt=""><div><div class="title">The most feared player ever</div><h4>ClownPierce</h4></div></div>
+        <div class="nums"><span>7/7 seasons</span><span>1 ring (S3)</span><span>Avg finish 2.86</span><span>S2 MVP</span><span>Tier S → B</span></div>
+        <p>Before Money SMP even started, ClownPierce already had a reputation as "the deadliest player in Minecraft" from the Lifesteal SMP and MrBeast videos. That reputation drove the very first season, because the other teams formed an alliance just to deal with his Red team. He's one of the few players to play every main season, and he's the reason Season 3 is remembered at all, since he carried a last-place team to the title in the finale.</p>
+        <p>His story also includes the hardest fall in the server's history. He finished first or second in four of his first five seasons, then went 0 kills and 3 deaths in Season 6, and played Season 7 as a B tier. He also has the most memorable early rule break, killing Baablu and Tyrad while they were AFK in Season 1, and even the server owner jokes that everyone knows what he thinks about Clown.</p>
+        <div class="nba">NBA comp: 2011 Dirk Nowitzki. He has one ring, but it's the ring where he dragged a team nobody believed in all the way to the title.</div>
+        <div class="without"><b>Without him:</b> there's no villain for Season 1 to unite against, no Season 3 comeback, and no Trio.</div>
+      </div>
+
+      <div class="card"><div class="rank">2</div>
+        <div class="top"><img data-ign="McSolsy" alt=""><div><div class="title">The architect</div><h4>McSolsy</h4></div></div>
+        <div class="nums"><span>Owner since S1</span><span>2 rings (S3, S5)</span><span>Avg finish 2.2</span><span>Tier F → C</span></div>
+        <p>Sols created the server and has run it since day one, then started playing in Season 3 as an F tier, the lowest rank there is. He won that season and was even its top individual earner, out-earning ClownPierce. Two seasons later he won again. Both of his wins came after his team was in last place, which he joked about in his speech by asking why he always has to take the hardest route.</p>
+        <p>He's also the strategic mind behind the server's biggest scheme, the Season 4 plan to raid bases offline and blame Pink. He has said social skills matter more than PVP, and that his style is protecting the low tiers in fights rather than chasing kills. His Season 5 speech, where he admitted to panic attacks on Day 1 and still yelled for the Trio to come back, might be the most honest moment in Money SMP history.</p>
+        <div class="nba">NBA comp: picture Pat Riley building the team and then also suiting up and hitting big shots in the Finals.</div>
+        <div class="without"><b>Without him:</b> there is no Money SMP. That's the whole answer.</div>
+      </div>
+
+      <div class="card"><div class="rank">3</div>
+        <div class="top"><img data-ign="tingzmc" alt=""><div><div class="title">The greatest winner</div><h4>Moretingz (Tingz)</h4></div></div>
+        <div class="nums"><span>3 rings (S1, S2, S6)</span><span>Avg finish 1.83</span><span>Most wins ever</span><span>Co-owner</span></div>
+        <p>Tingz holds the record for most main-season wins with three, and he was the first player to reach two and then three. He was part of the most dominant win in history, Season 2's $4,068 Yellow team. He finished second by just $8 in Season 3 and won Most Improved that year. Somewhere along the way his original Moretingz account got hacked and deleted, so he plays as "tingzmc" now.</p>
+        <p>He isn't a scary fighter. He started as an A tier and dropped to C. His Season 7 was rough (1 kill, 7 deaths, $0), and his Season 6 finale egg was the one that bugged out and didn't count. Still, every team he joins seems to end up near the top. He skipped Season 5 to handle the owner side of things.</p>
+        <div class="nba">NBA comp: Robert Horry. He isn't the best player on the floor, but the rings keep showing up wherever he goes.</div>
+        <div class="without"><b>Without him:</b> the founding era has no constant, and nobody holds the wins record.</div>
+      </div>
+
+      <div class="card"><div class="rank">4</div>
+        <div class="top"><img data-ign="LuigiToan" alt=""><div><div class="title">The curse breaker</div><h4>LuigiToan</h4></div></div>
+        <div class="nums"><span>7/7 seasons</span><span>2 rings (S5, S6)</span><span>3× Biggest Disappointment</span><span>Video every season</span></div>
+        <p>Luigi is the heart of this whole story. He finished fourth or worse in each of his first four seasons and won Biggest Disappointment three years in a row. He built bases next to the world border so often that people made fun of him for it. He got accidentally handed admin powers in Season 1 and still came in last. He also logged off during a login-server outage in Season 4 and died holding two enchanted golden apples in that season's finale. ClownPierce summed up the reputation in Season 3 by saying "Luigi doesn't learn."</p>
+        <p>Then he got demoted to A tier, won Season 5, and won again in Season 6. He's the only player who has played every main season <i>and</i> made a video about each one. His Season 5 speech is the emotional high point of Money SMP.</p>
+        <div class="nba">NBA comp: Kevin Garnett in 2008 screaming "Anything is possible!" after years of losing, with a bit of Cleveland 2016 mixed in.</div>
+        <div class="without"><b>Without him:</b> Money SMP has no underdog, and the server's best storyline never happens.</div>
+      </div>
+
+      <div class="card"><div class="rank">5</div>
+        <div class="top"><img data-ign="Flowtives" alt=""><div><div class="title">The best player right now</div><h4>Flowtives</h4></div></div>
+        <div class="nums"><span>Main: 2nd, 1st, 1st</span><span>Avg finish 1.33</span><span>S7 MVP · S6 Best Captain</span><span>57 kills at Jingle Jam</span></div>
+        <p>Flow is a top-20 PVP player on the MCTiers rankings. He won Mini 2 in his debut, finished second in his first main season, became an owner, and then won Season 6, Season 7 and Jingle Jam back to back to back. He led Season 6 in money and Season 7 in kills, and his 57-kill, 3-death Jingle Jam is the best single performance in server history. The wiki calls his shotcalling in fights one of the best, if not the best, on the server.</p>
+        <p>The bad side is just as famous. He's the most fined player ever, between bucket drains, leaking the server IP four times, and having the Freaky T cheating scandal hit his Mini 3 team. He's also known for having a short temper. His résumé is short compared to the founders, but if he keeps winning at this rate, he'll pass all of them.</p>
+        <div class="nba">NBA comp: early-2000s Kobe Bryant. Back-to-back titles, nonstop intensity, and a temper everyone knows about.</div>
+        <div class="without"><b>Without him:</b> the current era has no dynasty, and Freaky T never becomes a meme.</div>
+      </div>
+
+      <div class="card"><div class="rank">6</div>
+        <div class="top"><img data-ign="BryTheGuyy" alt=""><div><div class="title">Mr. Reliable</div><h4>BryTheGuy</h4></div></div>
+        <div class="nums"><span>7/7 seasons</span><span>2 rings (S1, S3)</span><span>S5 MVP</span><span>Co-owner</span></div>
+        <p>Bry has played every season and won with two completely different groups, Season 1's Blue and Season 3's Red. He won Most Underrated in Season 2, Most Improved in Season 4, and MVP in Season 5. The wiki calls him a staple on any team because of how well he understands the game. He's the third member of the Trio. He's also the guy AiroKun paid $500 out of his Season 5 winnings to get his head shaved.</p>
+        <div class="nba">NBA comp: Draymond Green. He's the glue guy with multiple rings, and he's part of how the whole operation is run.</div>
+        <div class="without"><b>Without him:</b> no Trio, and two title teams lose their best support player.</div>
+      </div>
+
+      <div class="card"><div class="rank">7</div>
+        <div class="top"><img data-ign="WyLL_" alt=""><div><div class="title">The winning formula</div><h4>Wyll</h4></div></div>
+        <div class="nums"><span>Mini 1 · S4 · S5 wins</span><span>Avg finish 3.2</span><span>30–0 at Jingle Jam</span></div>
+        <p>Wyll finished last in his first season (Season 2) and helped prosecute Kaboodle in the trial. Then he won Mini 1 as a captain, Season 4 on Yellow, and Season 5 on Green, three straight wins with three different groups. He was one of the last three players standing in two straight finales. His run ended hard when his Pink Hearts finished last in Season 6, and his lag even caused a Gladiators match to get replayed. He bounced back by going 30 kills and 0 deaths at Jingle Jam.</p>
+        <div class="nba">NBA comp: Kawhi Leonard. He can win anywhere, with anyone.</div>
+        <div class="without"><b>Without him:</b> the Season 4 and Season 5 champions both lose a finale survivor.</div>
+      </div>
+
+      <div class="card"><div class="rank">8</div>
+        <div class="top"><img data-ign="AiroKun" alt=""><div><div class="title">The most feared S tier</div><h4>AiroKun</h4></div></div>
+        <div class="nums"><span>1 ring (S5)</span><span>S3 MVP</span><span>Avg finish 3.4</span></div>
+        <p>Airo is an elite UHC player known for his 100-player simulation videos and staying calm in chaos. JudeLow says he can't trap Airo because his reactions are too fast. He won MVP in his first season and an auction-tiebreaker duel against ClownPierce in Season 4. For a while he got mocked as the "greatest fraud of today," until he basically took over the Season 5 finale with seven kills. Season 7 started with him dying to a regular zombie, which is very Money SMP.</p>
+        <div class="nba">NBA comp: Giannis before 2021. Everyone knew he was a monster, and nobody believed it until he won.</div>
+        <div class="without"><b>Without him:</b> no Green comeback in Season 5, and no Trio for Sols to beg to bring back.</div>
+      </div>
+
+      <div class="card"><div class="rank">9</div>
+        <div class="top"><img data-ign="ChuckkNasty" alt=""><div><div class="title">The best F tier ever</div><h4>ChuckNasty</h4></div></div>
+        <div class="nums"><span>2 rings (S3, S6)</span><span>Avg finish 2.8</span><span>First kill: 4th season</span></div>
+        <p>Chuck joined in Season 3 as a B tier and won right away, even though his individual rank was the worst ever for a winner at the time (20th, $168). He got demoted to F tier and stayed there, and he still has the best average finish of any F tier. His first-ever player kill didn't happen until Season 6, his fourth season, and he won Most Improved that year. He has one of the best lines on the server about winning awards, saying it's what happens when the bar is set so low that mediocrity gets you recognition.</p>
+        <div class="nba">NBA comp: Brian Scalabrine. He's a fan favorite with more rings than half the league's stars.</div>
+        <div class="without"><b>Without him:</b> nobody calls out ClownPierce's "fattest carry," and Season 6's Titans event loses its best moment.</div>
+      </div>
+
+      <div class="card"><div class="rank">10</div>
+        <div class="top"><img data-ign="Taejon" alt=""><div><div class="title">Best base finder · ringless</div><h4>YaBoiTae (Taejon)</h4></div></div>
+        <div class="nums"><span>6 seasons · 0 rings</span><span>S4 MVP</span><span>Most bases found (S5)</span><span>Co-owner</span></div>
+        <p>Taejon is an owner, played Seasons 1 through 6, and holds the record for most bases found by one person in a single season. He was also MVP of Season 4. He's never won, though, and nobody has played more seasons without a title. His Season 6 ended with $0 and the Biggest Disappointment award, and then he won Biggest Disappointment again in Season 7 even though he didn't play.</p>
+        <div class="nba">NBA comp: Chris Paul. He's a legend at what he does, everyone respects him, and there's still no ring.</div>
+        <div class="without"><b>Without him:</b> half the base raids in this story never happen.</div>
+      </div>
+
+      <div class="card"><div class="rank">11</div>
+        <div class="top"><img data-ign="Arcn" alt=""><div><div class="title">The champion who walked away</div><h4>Arcn</h4></div></div>
+        <div class="nums"><span>3 seasons</span><span>1 ring (S4)</span><span>Avg finish 1.67</span><span>S4 Best Captain</span></div>
+        <p>Arcn finished second by $8 in his first season, captained Yellow to the Season 4 title with 5 finale kills, and finished second again in Season 5. That's one of the best résumés on the server. He's also the center of the Season 5 Ace Hunt controversy, where he floated with a tab-out trick that had been approved but that players hated. He hasn't played since.</p>
+        <div class="box rumor" style="margin:10px 0 0"><h4><span class="badge b-rumor">Rumor</span>Will he come back?</h4><p style="margin:0;font-size:15px">The wiki says Arcn said in a stream that's since been deleted that he wanted to focus on events like Pandora's Box instead. Sols has reportedly said Arcn isn't motivated to play, and InfamousJJ has said Arcn might return. None of it is confirmed.</p></div>
+      </div>
+
+      <div class="card"><div class="rank">12</div>
+        <div class="top"><img data-ign="SB737" alt=""><div><div class="title">The mad scientist</div><h4>SB737</h4></div></div>
+        <div class="nums"><span>3 seasons · 0 rings</span><span>S6 Smartest Player</span><span>Most MSMP videos</span></div>
+        <p>SB made a name for himself in his very first season by launching himself more than a million blocks into the air in Ace Hunt, which forced the admins to rewrite the results. In Season 6 he built a sonar device to figure out which chunks enemy players were in. He's the only player to make several videos per season, and he has released more Money SMP videos than anyone. His teams haven't won, but he's the one bending the game the hardest.</p>
+        <div class="without"><b>Without him:</b> Ace Hunt is just a hunt, and the admins never have to rule on how high is too high.</div>
+      </div>
+
+      <div class="card"><div class="rank">13</div>
+        <div class="top"><img data-ign="kantje" alt=""><div><div class="title">The iron man & historian</div><h4>Kantje</h4></div></div>
+        <div class="nums"><span>7/7 seasons</span><span>1 ring (S2)</span><span>Retired, then didn't</span></div>
+        <p>Kantje was the last player added to Season 1 and has played every season since, and he helped prosecute the Kaboodle case. He's also the reason a lot of this history exists, because the wiki credits him as the only player who kept a record of every early Money SMP stream. He retired after Season 5 with a speech about leaving "eternal hell," and a few months later he was the first player announced for Season 6.</p>
+        <div class="without"><b>Without him:</b> a lot of what we know about the early seasons would have been lost.</div>
+      </div>
+
+      <div class="card"><div class="rank">14</div>
+        <div class="top"><img data-ign="InProper" alt=""><div><div class="title">The captain without a crown</div><h4>InProper</h4></div></div>
+        <div class="nums"><span>2 Mini wins</span><span>Main: 4th, 4th, 6th</span><span>S5 Best Captain · S7 Best Leader</span></div>
+        <p>InProper won both Mini seasons he played, and players call him the best captain on the server, with Flowtives the only real challenger. He's won leadership awards in the main seasons too, but his teams haven't finished higher than fourth. McSolsy has pointed to that exact gap as proof that the main seasons are on a different level.</p>
+      </div>
+
+      <div class="card"><div class="rank">15</div>
+        <div class="top"><img data-ign="ElDeathly" alt=""><div><div class="title">Worst to MVP</div><h4>ElDeathly</h4></div></div>
+        <div class="nums"><span>1 ring (S6)</span><span>S6 MVP</span><span>Lowest team score ever (Mini 3)</span></div>
+        <p>ElDeathly's team had the lowest score in Money SMP history in Mini 3 ($227), and his team finished last again in Season 5. In Season 6 he won the title and the MVP. Then he finished second in Season 7 and made the Fantasy All-Star team. The wiki also says he's "best known for suicide bombing Purple Team," so that tells you how his MVP-level play looks.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:50px">Quick hits: the rest of the cast</h3>
+    <div class="legends" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+      <div class="card"><div class="top"><img data-ign="Greninja" alt=""><div><h4>Greninja</h4><div class="title">Won in his debut (S4)</div></div></div><p>He was given A tier because Jysq agreed to swap ranks with him. He was one of the last three standing in the S4 finale and mined 5,794 gold in Season 7.</p></div>
+      <div class="card"><div class="top"><img data-ign="FerreMC" alt=""><div><h4>FerreMC</h4><div class="title">Season 2 champ</div></div></div><p>He found the most bases in S2 alongside ClownPierce, his longtime friend. He came back as an S tier in Rookies and finished second.</p></div>
+      <div class="card"><div class="top"><img data-ign="Epaxialfx" alt=""><div><h4>Epaxial</h4><div class="title">First champion captain</div></div></div><p>He captained Blue to the S1 title, then skipped S7 to finish his electrical engineering degree. The wiki calls him the most statistically average B tier.</p></div>
+      <div class="card"><div class="top"><img data-ign="CoinMonke" alt=""><div><h4>CoinMonke</h4><div class="title">Elite PVP, no ring</div></div></div><p>He's in the S1 and S2 cast and finished second in S6 by only $59. He has never posted a Money SMP video, and he once subbed in Mini 2 so Flowtives could go to prom.</p></div>
+      <div class="card"><div class="top"><img data-ign="ghostiefruit" alt=""><div><h4>Ghostiefruit</h4><div class="title">Finally won (S7)</div></div></div><p>She captained a team in S3 and played every main season after that before getting her first ring with the Pink Hearts.</p></div>
+      <div class="card"><div class="top"><img data-ign="sweatgod" alt=""><div><h4>sweatgod</h4><div class="title">Rookies MVP</div></div></div><p>He captained the Red Jokers to the Rookies title, then was named S7's Best Streamer playing as an S tier.</p></div>
+      <div class="card"><div class="top"><img data-ign="scotteh" alt=""><div><h4>scotteh</h4><div class="title">The immortal</div></div></div><p>He was a Rookies graduate and the only player who never died in all of Season 7. He won the title with Pink.</p></div>
+      <div class="card"><div class="top"><img data-ign="Infume" alt=""><div><h4>Infume</h4><div class="title">Speedrun king</div></div></div><p>He's the only person to ever hit 2800 elo in MCSR Ranked speedrunning. He won S7 with Pink, and also died 35+ times at Jingle Jam.</p></div>
+      <div class="card"><div class="top"><img data-ign="Mugm_" alt=""><div><h4>Mugm</h4><div class="title">Last man standing</div></div></div><p>He survived the S6 Titans event alone until the timer ran out, which won it for Pink.</p></div>
+      <div class="card"><div class="top"><img data-ign="5uppps" alt=""><div><h4>5up</h4><div class="title">The Titan</div></div></div><p>As a Titan in S6, he wiped out all of Purple in five minutes and won Most Underrated.</p></div>
+      <div class="card"><div class="top"><img data-ign="PikaTM" alt=""><div><h4>PikaTM</h4><div class="title">The sub who led everyone</div></div></div><p>He was a S2 player who only got into Rookies as a substitute, then finished first in money and won Smartest Player.</p></div>
+      <div class="card"><div class="top"><img data-ign="Galaxushii" alt=""><div><h4>Galaxushii</h4><div class="title">Unlikely champion</div></div></div><p>Won S4 on Yellow with an individual finish low enough to take the "worst-ranked winner" title away from ChuckNasty.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RANKINGS ================= -->
+<section id="rankings" class="chap">
+  <div class="wrap reveal">
+    <div class="chap-num">THE DEBATES</div>
+    <h2>Rankings & records</h2>
+    <p class="lead">These are my picks, with the reasoning, so you can argue with them like any good all-time list.</p>
+
+    <h3>All-time top 10 players</h3>
+    <table class="rank">
+      <tr><th>#</th><th>Player</th><th>Why</th></tr>
+      <tr><td>1</td><td><b>Moretingz</b></td><td>He has the most rings (3) and a 1.83 average finish over six seasons, and he was part of the most dominant win ever. Being consistent over a long time beats everything else.</td></tr>
+      <tr><td>2</td><td><b>Flowtives</b></td><td>He has two rings and a 1.33 average across his three main seasons, plus the best individual stats in server history. The only thing keeping him from #1 is how short his career has been so far.</td></tr>
+      <tr><td>3</td><td><b>McSolsy</b></td><td>He has two rings, both of them comebacks from last place, a 2.2 average, and he's the best strategic mind on the server. Being the founder is just a bonus.</td></tr>
+      <tr><td>4</td><td><b>ClownPierce</b></td><td>He's the most feared player ever and was first or second in four of his first five seasons. One ring and a steep recent decline keep him out of the top three.</td></tr>
+      <tr><td>5</td><td><b>BryTheGuy</b></td><td>He's played all seven seasons, won two rings with two different teams, and has an MVP.</td></tr>
+      <tr><td>6</td><td><b>Arcn</b></td><td>His 1.67 average is elite. He finished 2nd, 1st and 2nd and was a championship captain. If he'd played more seasons, he'd be higher on this list.</td></tr>
+      <tr><td>7</td><td><b>Wyll</b></td><td>He won three times in a row counting Mini 1, but a last-place Season 6 brings his average down.</td></tr>
+      <tr><td>8</td><td><b>LuigiToan</b></td><td>He has back-to-back rings and the best story on the server. His first four seasons were all near the bottom, though.</td></tr>
+      <tr><td>9</td><td><b>ChuckNasty</b></td><td>He has two rings as the best F tier in history, and a 2.8 average you wouldn't expect from someone whose first kill took four seasons.</td></tr>
+      <tr><td>10</td><td><b>AiroKun</b></td><td>He's an MVP, a champion, and the scariest S tier around. His 3.4 average is the only thing holding him back.</td></tr>
+    </table>
+
+    <h3>Every championship, ranked</h3>
+    <table class="rank">
+      <tr><th>#</th><th>Title</th><th>Why</th></tr>
+      <tr><td>1</td><td><b>Season 5 · Green</b></td><td>They were dead last going into the finale and won it. It also ended Luigi's two-year curse, and Sols won with panic attacks on Day 1. Nothing tops this one.</td></tr>
+      <tr><td>2</td><td><b>Season 3 · Red</b></td><td>They were last after Day 4, ClownPierce carried them in the finale, and they won by $8 in the closest season ever.</td></tr>
+      <tr><td>3</td><td><b>Season 2 · Yellow</b></td><td>$4,068 is the most dominant total in history, and they won it in the middle of a cheating trial.</td></tr>
+      <tr><td>4</td><td><b>Season 6 · Yellow Spades</b></td><td>It was a superteam (Flowtives, Luigi, ElDeathly, Tingz, Chuck) that held first place from Day 2 to the end, even with all four bases raided.</td></tr>
+      <tr><td>5</td><td><b>Season 7 · Pink Hearts</b></td><td>It was a back-to-back for Flowtives, the Pink colors went from last to first, and scotteh never died once.</td></tr>
+      <tr><td>6</td><td><b>Season 4 · Yellow</b></td><td>Their 13-kill finale was dominant, but the cross-teaming accusation still hangs over it.</td></tr>
+      <tr><td>7</td><td><b>Season 1 · Blue</b></td><td>It was the first ever, won by killing the dragon, but the season was small and messy and they had a cross-teaming fine.</td></tr>
+    </table>
+
+    <h3>The record book</h3>
+    <div class="awards">
+      <div class="award"><b>Biggest win</b>$4,068 · Yellow, S2</div>
+      <div class="award"><b>Closest finish</b>$8 · Red over Yellow, S3</div>
+      <div class="award"><b>Greatest comeback</b>Green, S5 · last → first in the finale</div>
+      <div class="award"><b>Worst to first</b>Pink Hearts · 6th in S6 → champs in S7</div>
+      <div class="award"><b>Most rings</b>Moretingz · 3</div>
+      <div class="award"><b>Best avg finish (3+ seasons)</b>Flowtives · 1.33</div>
+      <div class="award"><b>Most kills, one event</b>Flowtives · 57 (Jingle Jam)</div>
+      <div class="award"><b>Most kills, main season</b>Flowtives · 16 (S7)</div>
+      <div class="award"><b>Most deaths, main season</b>_Zakarious · 36 (S6)</div>
+      <div class="award"><b>Lowest team score</b>$227 · Pink, Mini 3</div>
+      <div class="award"><b>Most fined player</b>Flowtives</div>
+      <div class="award"><b>Most Money SMP videos</b>SB737</div>
+      <div class="award"><b>Most Biggest Disappointments</b>LuigiToan · 3 straight</div>
+      <div class="award"><b>Most seasons, no ring</b>YaBoiTae · 6</div>
+      <div class="award"><b>Highest launch</b>SB737 · 1,000,000+ blocks</div>
+      <div class="award"><b>Longest wait for a first kill</b>ChuckNasty · 4th season</div>
+    </div>
+
+    <h3>Best season ever?</h3>
+    <p>My pick is <b>Season 5</b>. It had the most balanced teams in history and a new daily fight in Control Points, plus Ace Hunt, which was the most chaotic event ever. And it ended with the last-place team winning the finale and the server's longest-running joke turning into its best moment. Season 3 comes in a close second because of the $8 finish and ClownPierce's carry.</p>
+  </div>
+</section>
+
+<!-- ================= RIVALRIES ================= -->
+<section id="rivals" class="chap">
+  <div class="wrap reveal">
+    <div class="chap-num">RIVALRIES & BETRAYALS</div>
+    <h2>Who did who dirty</h2>
+
+    <h3>The whole server vs. ClownPierce</h3>
+    <p>It started in Season 1, when Epaxial tipped off Lomedy about a bounty before it was even announced and the two teams worked together against Red. After that, teams kept treating Clown like the final boss of every season. They literally made him the final boss of a Mini finale. In Season 4 he even won a live bidding war against IamStormz to get McSolsy back on his team.</p>
+
+    <h3>The Trio: together, apart, together again</h3>
+    <p>ClownPierce, McSolsy and BryTheGuy won Season 3 together and called themselves the iconic Trio. In Season 5 they got split up. Clown and Bry stayed on Red while Sols went to Green, and Sols won while his old partners finished third. He ended his speech by yelling "BRING BACK THE TRIO!!" The admins did reunite them on the Season 6 Red Jokers, and they finished fifth. Sometimes you can't go back.</p>
+
+    <h3>McSolsy vs. LuigiToan</h3>
+    <p>This one is mostly love disguised as roasting. Sols accidentally gave Luigi admin powers in Season 1, publicly said Luigi ruined Day 1 of Season 5, and then made his winning speech all about breaking "the Luigi curse," even though Luigi had just won too.</p>
+
+    <h3>Red framing Pink (Season 4)</h3>
+    <p><span class="badge b-claim">Claimed by McSolsy</span>According to Sols, Red raided bases while their owners were offline and made it look like Pink, so the whole server would turn on Pink. Pink got called terrorists all season. Pink then finished the season by fighting Blue and staying away from Yellow, which got them accused of cross-teaming, so their reputation took one more hit.</p>
+
+    <h3>Taejon vs. Flowtives (Season 6, Day 1)</h3>
+    <p>Taejon found Yellow's base, and Flowtives found Pink's base right back in revenge. Yellow ended up winning the whole season, and Pink finished last with Taejon at $0.</p>
+
+    <h3>Flowtives vs. the diggers (Mini 2)</h3>
+    <p>Falconu and Naparizel kept digging down on Flowtives, and he said it happened 13 times in three days. He won anyway and then posted that the other team had traumatized him for life.</p>
+
+    <h3>FadePoint sells out Red (Mini 2)</h3>
+    <p>FadePoint sold the location of Red's base to Blue. The problem was that he found it by streamsniping. Red got refunded, FadePoint got fined, and the trust between those teams never recovered.</p>
+  </div>
+</section>
+
+<!-- ================= DARK SIDE ================= -->
+<section id="dark" class="chap" style="background:linear-gradient(180deg,#160c0b,#0d0f0c)">
+  <div class="wrap reveal">
+    <div class="chap-num" style="color:var(--blood)">THE DOWN AND DIRTY</div>
+    <h2>The dark side of the Home of Greed</h2>
+    <p class="lead">The wiki has a disclaimer saying every Money SMP season has cheating allegations, that fans don't get the full reasoning behind the admins' decisions, and that nobody should send hate to any creator or staff member. Everything below should be read with that in mind.</p>
+
+    <h3>Cheating & scandal</h3>
+    <div class="box dark"><h4><span class="badge b-official">Ruled</span>The Kaboodle trial (S2)</h4><p style="margin:0">She was found guilty of letting someone else play on her account and of trying to bribe players into sabotaging their teams. Blue lost $500, and she never came back. She defended herself by pointing to a speech disorder and questioning the witness.</p></div>
+    <div class="box dark"><h4><span class="badge b-official">Ruled</span>Blue's inside info (S2)</h4><p style="margin:0">Blue got information about Lockout Bingo early and prepared for it. As punishment they got a stronger hunter and a fifth of the usual prep time, and they scored $0.</p></div>
+    <div class="box dark"><h4><span class="badge b-official">Ruled</span>Freaky T (Mini 3)</h4><p style="margin:0">MrTokeru was caught using macros. Green was fined $1,000 while in first, he was removed, and Flowtives' team dropped to fourth.</p></div>
+    <div class="box dark"><h4><span class="badge b-official">Ruled</span>FadePoint (Mini 2)</h4><p style="margin:0">He was fined for streamsniping a base location and selling it to Blue.</p></div>
+    <div class="box dark"><h4>Rule breaks that stuck</h4><p style="margin:0">ClownPierce killed AFK players in Season 1, which made Baablu quit. Blue got fined $50 for cross-teaming with Pink in Season 1. Flowtives leaked the server IP four times. Purple's gapple drops in Gladiators and Arcn's float exploit were both legal but caused a lot of anger.</p></div>
+
+    <h3>When the admins messed up</h3>
+    <p>The list is long, and it's honestly part of the charm. They gave Luigi operator powers by accident (S1), stocked enchanted golden apples by mistake (S2), and tested Mob Mania on the wrong difficulty, so players had to watch their gear despawn (S4). They scheduled the hardest events on Easter Sunday (S3), crammed two days into one because of technical problems (S5), and had a dragon egg bug out in the finale, the one Moretingz delivered (S6). A replay because of lag cost Red a Gladiators win (S6). There was also Minecraft's own login outage during S4's isolation day, which wasn't the admins' fault but hit Luigi anyway.</p>
+
+    <h3>The human cost</h3>
+    <p>Behind the jokes, this event takes a real toll on people. Luigi said in his speech that he'd almost quit because of how unhealthy his dedication to the server had become, and he talked about not eating right and losing sleep. McSolsy said he had anxiety and panic attacks on Day 1 of Season 5. Kantje retired for personal reasons and called the server the most stressful years of his life, then came back anyway. Season 5 had creators threatening to quit every session and streaming in total silence. Knapp missed Season 7 with a knee injury, CoinMonke had to leave Season 5 for school, Epaxial skipped Season 7 to finish his engineering degree, and Moretingz lost his original account to a hack.</p>
+
+    <h3>Rock bottoms</h3>
+    <p>Pink scored $227 in Mini 3, the lowest ever. Blue jumped into lava as a team in Season 6 because they had no gear left. Four players ended Season 6 with $0, and in Season 7 the winningest player in history, Moretingz, finished with $0 too. Taejon won Biggest Disappointment in a season he didn't play. ClownPierce went from the most feared player in Minecraft to 0 kills and a B tier in about a year.</p>
+
+    <div class="box rumor"><h4><span class="badge b-rumor">Rumor</span>Unconfirmed stuff</h4><p style="margin:0">Arcn's possible return (see his card) is the main open rumor. There are also small date mix-ups in the record. The wiki lists Mini 1 as both January and March 2025, and different sources give different numbers for Season 7's most deaths and the Jingle Jam total. This page uses the numbers the sources agree on most, and it points out the ones they don't.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:var(--gold)">Sources.</b> This history comes from the Money SMP fan wikis and the official Money SMP pages. The facts are paraphrased, and the short quotes are attributed to the players who said them.</p>
+    <ul>
+      <li><a href="https://moneysmp.fandom.com/wiki/MSMP_SEASONS" target="_blank" rel="noopener">Money SMP Wiki (Fandom): season, player and event pages</a></li>
+      <li><a href="https://moneysmp.wiki.gg/wiki/Seasons" target="_blank" rel="noopener">Money SMP Wiki (wiki.gg): seasons, Season 7 and Jingle Jam</a></li>
+      <li><a href="https://www.smp.money/leaderboard/current" target="_blank" rel="noopener">smp.money: official leaderboards and Jingle Jam fundraiser</a></li>
+      <li><a href="https://x.com/SmpMoney" target="_blank" rel="noopener">@SmpMoney on X: Season 7 announcement and owners list</a></li>
+      <li>Embedded videos belong to the creators credited under each one.</li>
+    </ul>
+    <p style="margin-top:20px">Built December 2026. Covers everything through Money SMP × Jingle Jam.</p>
+  </div>
+</footer>
+
+<script>
+const IGN={Moretingz:"tingzmc",BryTheGuy:"BryTheGuyy",ChuckNasty:"ChuckkNasty",Epaxial:"Epaxialfx",Wyll:"WyLL_",Pinity:"Pinityy","5up":"5uppps",notbogur:"notbogur",Mugm:"Mugm_",Evbo:"Evbo_",RoyalPear:"RoyalPear_",Zakarious:"_Zakarious",Tai:"_Tai",YaBoiTae:"Taejon",Knapp:"KnappYT",Brinkz:"_Brinkz",Jelex:"Jelex_",Slushly:"Slushly_",Mino:"Mino__",BOwuh:"B0WUH",Running:"Running_",ItsMeMarshy:"ItsMeMarshy_"};
+const T=["S","A","B","C","D","F"];
+// team: [name, colorClass, [players...], note]; players in tier order S..F (or listed order)
+const D={
+ s1:{teams:[["Blue","blue",["Epaxial (C)","Moretingz","BryTheGuy","Tai","Desicade","Qndres"]],["Red","red",["ClownPierce (C)","Leowook","Mapicc","Kxxto","MinuteTech","FrizzMcwizz","Ashswag","JustKaboodle"]],["Green","green",["Derapchu (C)","YaBoiTae","JumperWho","CoinMonke","Kantje","Woocie"]],["Pink","pink",["Fantst (C)","Lomedy","Baablu → FlameFrags","LuigiToan","Tyrad"]]],notier:1,
+  st:[["Blue","blue",1664],["Red","red",1242],["Green","green",1106],["Pink","pink",552]]},
+ s2:{teams:[["Yellow","yellow",["FerreMC","Moretingz","Quakitus (C)","Kantje"]],["Red","red",["ClownPierce","BryTheGuy","Hannahxxrose (C)","MiniMuka"]],["Blue","blue",["CoinMonke","PikaTM","YaBoiTae","JustKaboodle (C)"]],["Green","green",["LuigiToan","Wyll (C)","Epaxial","TurboPiggyYT"]]],tiers:["S","A","B","C"],
+  st:[["Yellow","yellow",4068],["Red","red",2804],["Blue","blue",1733],["Green","green",1540]],
+  aw:[["MVP","ClownPierce"],["Most Underrated","BryTheGuy"],["Biggest Disappointment","LuigiToan"],["Champions","Yellow"]]},
+ mini1:{teams:[["Green","green",["Wyll (C)","SSaphire","Raaviolii","Running_","DestructionHippy"],"Coach: Epaxial"],["Red","red",["Aikenation (C)","Jysq","Kirbs428","AgilixYT","SophiiLIVE"],"Coach: Taejon"],["Yellow","yellow",["RecallingMan (C)","Jolyto","Evourai","IsaacTheWaffle","LadyAuro"],"Coach: Kantje"],["Blue","blue",["AiroKun (C)","Lezy","Sobrs","Jsakuras","Johono"],"Coach: BryTheGuy"]],tiers:["S","A","D","D","F"]},
+ s3:{teams:[["Red","red",["ClownPierce","BryTheGuy","ChuckNasty","KatieGoBrr","McSolsy"]],["Yellow","yellow",["Arcn","Moretingz","Knapp","ItsLilKae","Kantje"]],["Green","green",["AiroKun","InfamousJJ","NominalGravy","WithMay","Ghostiefruit"]],["Blue","blue",["LuigiToan","YaBoiTae","Lomedy","Pheeabee","Bormethius"]]],tiers:["S","A","B","D","F"],
+  st:[["Red","red",2189],["Yellow","yellow",2181],["Green","green",2119],["Blue","blue",2026]],
+  aw:[["MVP","AiroKun"],["Most Underrated","McSolsy"],["Most Improved","Moretingz"],["Best Captain","Kantje"],["Streamed the Most","ClownPierce"],["Biggest Disappointment","LuigiToan"]]},
+ mini2:{teams:[["Blue","blue",["Flowtives","InProper","Raaviolii","JudeLow","Fymada"],"Coach: AiroKun"],["Red","red",["DumbisDumb","Pharolen","Slushly","Brinkz","Honeydewmelon"],"Coach: Knapp"],["Yellow","yellow",["Naparizel","Falconu","Leekleek","FadePoint","IsaacTheWaffle"],"Coach: Arcn"],["Green","green",["Sorhin","IamStormz","Loonac","Evourai","AllAspen"],"Coach: McSolsy"]],tiers:["S","A","B","D","F"],
+  st:[["Blue","blue",1514],["Red","red",1174],["Yellow","yellow",1130],["Green","green",1084]]},
+ s4:{teams:[["Yellow","yellow",["Arcn","Greninja","Wyll","ItsMeMarshy","Antfrost","Galaxushii"]],["Red","red",["ClownPierce","InfamousJJ","YaBoiTae","McSolsy","Dtowncat","Peachlil"]],["Pink","pink",["IamStormz","Moretingz","FireBreathMan","Raaviolii","Ghostiefruit","WithMay"]],["Green","green",["LuigiToan","BryTheGuy","Jysq","Jojosolos","Kirbs428","AragonTelly"]],["Blue","blue",["AiroKun","Epaxial","Knapp","Kantje","RoseThunder","ChuckNasty"]]],
+  st:[["Yellow","yellow",2413],["Red","red",1656],["Pink","pink",1605],["Green","green",1547],["Blue","blue",1513]],
+  aw:[["MVP","YaBoiTae"],["Best Captain","Arcn"],["Most Improved","BryTheGuy"],["Most Underrated","Peachlil"],["Streamed the Most","Dtowncat"],["Biggest Disappointment","LuigiToan"]]},
+ mini3:{teams:[["Yellow","yellow",["InProper","Pwngu","Leekleek","Sobrs / Nezoshoki","ShinyPikachu","MilliGraeme"]],["Blue","blue",["Pinity","Unixn","Ubhi","Saturn_720","DustyAg123","DestructionHippy"]],["Red","red",["CoinMonke","WoodsyZ","Zakarious","Evourai","Supzec","Dionyzauce"]],["Green","green",["Flowtives","MrTokeru → Falconu","Slushly","iEatPotatoChips","Theprinceuh","MariExists"]],["Pink","pink",["RecallingMan / Chompza","Lezy","ElDeathly","Tuelups","SophiiLIVE","DaHouse_Panda"]]],
+  st:[["Yellow","yellow",1525],["Blue","blue",1131],["Red","red",1082],["Green","green",867],["Pink","pink",227]]},
+ s5:{teams:[["Green","green",["AiroKun","LuigiToan","Wyll","McSolsy","Jojosolos","RoseThunder"]],["Blue","blue",["Flowtives","Arcn","Falconu","JudeLow","MewdewTV","ChuckNasty"]],["Red","red",["ClownPierce","BryTheGuy","Greninja","Woocie","SB737","Kantje"]],["Purple","purple",["InProper","Jysq","Epaxial","YaBoiTae","Antfrost","Ghostiefruit"]],["Yellow","yellow",["CoinMonke → Pinity","DumbisDumb","IamStormz","ElDeathly","Saparata","Dtowncat"]]],
+  st:[["Green","green",1907],["Blue","blue",1567],["Red","red",1524],["Purple","purple",1377],["Yellow","yellow",1009]],
+  aw:[["MVP","BryTheGuy"],["Best Captain","InProper"],["Most Underrated","ChuckNasty"],["Most Bases Found","YaBoiTae"],["Best Clip","LuigiToan & Flowtives"],["Streamed the Most","ElDeathly"]]},
+ s6:{teams:[["Yellow Spades","yellow",["Flowtives","LuigiToan","ElDeathly","Moretingz","Saparata","ChuckNasty"]],["Green Clubs","green",["CoinMonke","Jysq","Greninja","Antfrost","MewdewTV","5up"]],["Blue Diamonds","blue",["AiroKun","InfamousJJ","Zakarious","Infume","Evbo","RoyalPear"]],["Purple Aces","purple",["InProper","DumbisDumb","Epaxial / Jelex","Jojosolos → Knapp","Ghostiefruit","Bormethius"]],["Red Jokers","red",["ClownPierce","BryTheGuy","Leekleek","McSolsy","Kantje","SB737"]],["Pink Hearts","pink",["Mugm","Wyll","IamStormz","YaBoiTae","Sidefall","Dtowncat"]]],
+  st:[["Yellow Spades","yellow",1899],["Green Clubs","green",1840],["Blue Diamonds","blue",1715],["Purple Aces","purple",1333],["Red Jokers","red",1015],["Pink Hearts","pink",617]],
+  aw:[["MVP","ElDeathly"],["Best Captain","Flowtives"],["Most Improved","ChuckNasty"],["Most Underrated","5up"],["Smartest Player","SB737"],["Best Streamer","Bormethius"],["Biggest Disappointment","YaBoiTae"],["Most Merch Sold","LuigiToan"]]},
+ rookies:{teams:[["Red Jokers","red",["sweatgod","Mino","Woocie","Evourai","Kunzy","Schpood"]],["Yellow Spades","yellow",["FerreMC","Only_A_Squid","Quakitus → PikaTM","Qndres","scotteh","Fymada"]],["Purple Aces","purple",["ItzRealMe","TryH4rdd","Falconu","Slushly","SophiiLIVE","Lingulini"]],["Pink Hearts","pink",["Pinity","BOwuh","Ubhi","LushDVD","ShinyPikachu","Graybytheway"]],["Green Clubs","green",["Deadramc","RecallingMan","WoogieX","RoseThunder","WithMay","Spideyarmy"]],["Blue Diamonds","blue",["unixn","WoodsyZ","Knapp","Raaviolii","AragonTelly","Shandrea"]]],
+  st:[["Red Jokers","red",2054],["Yellow Spades","yellow",1889],["Purple Aces","purple",1483],["Pink Hearts","pink",1180],["Green Clubs","green",973],["Blue Diamonds","blue",880]],
+  aw:[["MVP","sweatgod"],["Best Captain","Pinity"],["Smartest Player","PikaTM"],["Most Improved","SophiiLIVE"],["Most Underrated","Schpood"],["Best Clip","Knapp"],["Biggest Disappointment","LushDVD"]]},
+ s7:{teams:[["Pink Hearts","pink",["Flowtives","InfamousJJ","Infume","scotteh","Ghostiefruit","notbogur"]],["Yellow Spades","yellow",["ItzRealMe","ElDeathly","Leekleek","McSolsy","RoyalPear","Bormethius"]],["Green Clubs","green",["sweatgod","LuigiToan","JudeLow","Moretingz","5up","Fymada"]],["Blue Diamonds","blue",["unixn","BryTheGuy","Wyll","Evbo","Saparata","Aramori"]],["Red Jokers","red",["AiroKun","Greninja","ClownPierce","Knapp → Brinkz","SB737","ChuckNasty"]],["Purple Aces","purple",["InProper","TryH4rdd","Only_A_Squid","Sidefall","Kantje","ConixD"]]],
+  st:[["Pink Hearts","pink",1733],["Yellow Spades","yellow",1375],["Green Clubs","green",1247],["Blue Diamonds","blue",1220],["Red Jokers","red",1055],["Purple Aces","purple",832]],
+  aw:[["MVP","Flowtives"],["Best Leader","InProper"],["Most Underrated","scotteh"],["Most Improved","Bormethius"],["Best Streamer","sweatgod"],["Most Gold Mined","Greninja (5,794)"],["Best Clip","ConixD"],["Biggest Disappointment","YaBoiTae (didn't play)"]]},
+ jj:{teams:[["Orange Jacks","orange",["Flowtives","Leekleek","Tai","Knapp","LushDVD","Bormethius"]],["Red Jokers","red",["ItzRealMe","TryH4rdd","Only_A_Squid","Evbo","5up","RoyalPear"]],["Purple Aces","purple",["sweatgod","Mino","ClownPierce","McSolsy","SB737","MiniMuka"]],["Green Clubs","green",["unixn","Greninja","Wyll","scotteh","Lingulini","Aramori"]],["Blue Diamonds","blue",["Pinity","ElDeathly","WoodsyZ","Qndres","Sidefall","ConixD / AllAspen"]],["Yellow Spades","yellow",["InProper","BryTheGuy","RecallingMan","Antfrost","Saparata","Shandrea"]],["Pink Hearts","pink",["CoinMonke","BOwuh","Falconu","Moretingz","Ghostiefruit","notbogur"]],["Cyan Queens","cyan",["AiroKun","InfamousJJ","Infume","YaBoiTae","Jojosolos","Fymada"]]],
+  st:[["Orange Jacks","orange",2850],["Red Jokers","red",2355],["Purple Aces","purple",2140],["Green Clubs","green",1815],["Blue Diamonds","blue",1110],["Yellow Spades","yellow",760],["Pink Hearts","pink",510],["Cyan Queens","cyan",365]]}
+};
+function ign(n){n=n.replace(/ \(C\)$/,"");return IGN[n]||n}
+function head(n){const i=ign(n.split(/ → | \/ /)[0]);return `<img class="head" loading="lazy" src="https://mc-heads.net/avatar/${encodeURIComponent(i)}/22" onerror="this.src='https://mc-heads.net/avatar/MHF_Steve/22'" alt="">`}
+document.querySelectorAll("[data-teams]").forEach(el=>{
+  const d=D[el.dataset.teams];const tiers=d.tiers||T;
+  el.innerHTML=d.teams.map((t,ti)=>`<div class="team c-${t[1]}"><h4><span>${t[0]}</span>${d.st?`<em>${["1st","2nd","3rd","4th","5th","6th","7th","8th"][d.st.findIndex(s=>s[0]==t[0])]||""}</em>`:""}</h4><ul>${t[2].map((p,i)=>`<li><i>${d.notier?"":(tiers[i]||"")}</i>${head(p)}${p}</li>`).join("")}</ul>${t[3]?`<div style="font-size:12px;color:var(--muted);margin-top:6px" class="mono">${t[3]}</div>`:""}</div>`).join("");
+});
+document.querySelectorAll("[data-st]").forEach(el=>{
+  const st=D[el.dataset.st].st;const max=Math.max(...st.map(s=>s[2]));
+  el.innerHTML=`<h4 class="mono" style="font-size:13px;color:var(--gold);letter-spacing:1.5px;margin:0 0 8px">FINAL STANDINGS</h4>`+st.map((s,i)=>`<div class="row c-${s[1]} ${i==0?"win":""}"><span style="color:var(--c)">${s[0]}</span><div class="barw"><div class="bar" data-w="${(s[2]/max*100).toFixed(1)}"></div></div><span class="amt">$${s[2].toLocaleString()}</span></div>`).join("");
+});
+document.querySelectorAll("[data-aw]").forEach(el=>{
+  el.innerHTML=D[el.dataset.aw].aw.map(a=>`<div class="award"><b>${a[0]}</b>${a[1]}</div>`).join("");
+});
+document.querySelectorAll(".card img[data-ign]").forEach(im=>{im.src=`https://mc-heads.net/avatar/${encodeURIComponent(im.dataset.ign)}/64`;im.loading="lazy";im.onerror=()=>{im.src="https://mc-heads.net/avatar/MHF_Steve/64"}});
+// videos (click to load)
+document.querySelectorAll(".vid").forEach(v=>{
+  const id=v.dataset.id;
+  v.innerHTML=`<div class="frame" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)"><div class="play"><span></span></div></div><div class="cap"><b>${v.dataset.title}</b><br>${v.dataset.who}</div>`;
+  v.querySelector(".frame").addEventListener("click",function(){
+    sfx("click");const st=v.dataset.start?`&start=${v.dataset.start}`:"";
+    this.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1${st}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  });
+});
+
+// ---------- sound (synthesized, no files) ----------
+let AC=null, soundOn=true;
+function ctx(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}return AC}
+function tone(f,t0,dur,type,vol){const a=ctx();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,a.currentTime+t0);g.gain.setValueAtTime(0,a.currentTime+t0);g.gain.linearRampToValueAtTime(vol,a.currentTime+t0+.01);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+t0+dur);o.connect(g).connect(a.destination);o.start(a.currentTime+t0);o.stop(a.currentTime+t0+dur+.05)}
+function sfx(k){if(!soundOn)return;
+  if(k=="coin"){tone(988,0,.08,"square",.06);tone(1319,.08,.35,"square",.06)}
+  else if(k=="click"){tone(660,0,.05,"triangle",.08)}
+  else if(k=="register"){tone(1568,0,.06,"triangle",.07);tone(2093,.07,.06,"triangle",.07);[0,1,2,3].forEach(i=>tone(3000+i*200,.16+i*.025,.04,"square",.025));tone(1047,.3,.5,"sine",.08)}
+  else if(k=="page"){tone(392,0,.12,"sine",.05);tone(523,.1,.2,"sine",.05)}
+}
+const sb=document.getElementById("snd");
+sb.onclick=()=>{soundOn=!soundOn;sb.textContent=soundOn?"🔊 Sound on":"🔇 Sound off";if(soundOn)sfx("coin")};
+document.querySelectorAll("[data-snd],#nav a,.tl a").forEach(a=>a.addEventListener("click",()=>sfx(a.dataset.snd||"coin")));
+
+// ---------- reveal + bars + nav ----------
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vis");io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll(".reveal").forEach(r=>io.observe(r));
+const bio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll(".bar").forEach((b,i)=>setTimeout(()=>b.style.width=b.dataset.w+"%",i*120));sfx("register");bio.unobserve(e.target)}}),{threshold:.5});
+document.querySelectorAll(".standings").forEach(s=>bio.observe(s));
+const navLinks=[...document.querySelectorAll("#nav a")];
+const secs=navLinks.map(a=>document.querySelector(a.getAttribute("href")));
+addEventListener("scroll",()=>{
+  const h=document.documentElement;document.getElementById("prog").style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%";
+  let cur=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<120)cur=i});
+  navLinks.forEach((a,i)=>a.classList.toggle("on",i==cur));
+  const on=navLinks[cur];if(on&&on.dataset.c!=cur){on.dataset.c=cur;on.scrollIntoView({block:"nearest",inline:"center"})}
+},{passive:true});
+
+// ---------- charts ----------
+const COL={red:"#e0473c",yellow:"#f2cf3b",green:"#4cc36a",blue:"#4fb6e8",purple:"#a46ee8",pink:"#f07ab6"};
+function race(id,labels,series){const el=document.getElementById(id);if(!el||!window.Chart)return;
+  new Chart(el,{type:"line",data:{labels,datasets:series.map(s=>({label:s[0],data:s[2],borderColor:COL[s[1]],backgroundColor:COL[s[1]],tension:.25,borderWidth:3,pointRadius:4}))},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:"#e7dcbc",font:{family:"IBM Plex Mono"}}},tooltip:{callbacks:{label:c=>`${c.dataset.label}: $${c.parsed.y.toLocaleString()}`}}},
+  scales:{x:{ticks:{color:"#a9b8a8"},grid:{color:"#1d2a1e"}},y:{ticks:{color:"#a9b8a8",callback:v=>"$"+v},grid:{color:"#1d2a1e"}}}}});
+  el.parentElement.style.height="360px";}
+race("ch-s3",["After Day 4","Final"],[["Red","red",[1654,2189]],["Yellow","yellow",[1872,2181]],["Green","green",[2013,2119]],["Blue","blue",[1805,2026]]]);
+race("ch-s5",["After Day 2","After Day 3","Entering finale","Final"],[["Green","green",[553,798,1047,1907]],["Blue","blue",[1265,1385,1442,1567]],["Red","red",[720,650,1174,1524]],["Purple","purple",[605,890,1552,1377]],["Yellow","yellow",[745,1090,1369,1009]]]);
+race("ch-s6",["Day 1","Day 2","Day 3","Day 4","Final"],[["Yellow Spades","yellow",[670,1265,1440,1835,1899]],["Green Clubs","green",[550,660,1178,1478,1840]],["Blue Diamonds","blue",[755,1185,938,1168,1715]],["Purple Aces","purple",[615,595,966,1148,1333]],["Red Jokers","red",[600,585,595,730,1015]],["Pink Hearts","pink",[700,890,857,1007,617]]]);
+
+// ---------- falling coins hero ----------
+(function(){const c=document.getElementById("coins"),x=c.getContext("2d");let W,H,cs=[];
+ function rs(){W=c.width=c.offsetWidth*devicePixelRatio;H=c.height=c.offsetHeight*devicePixelRatio}rs();addEventListener("resize",rs);
+ for(let i=0;i<46;i++)cs.push({x:Math.random(),y:Math.random(),s:.4+Math.random(),v:.0006+Math.random()*.0014,r:Math.random()*6,dr:(Math.random()-.5)*.06,k:Math.random()<.3});
+ let run=true;new IntersectionObserver(e=>run=e[0].isIntersecting).observe(c);
+ function f(){requestAnimationFrame(f);if(!run)return;x.clearRect(0,0,W,H);const u=14*devicePixelRatio;
+  cs.forEach(p=>{p.y+=p.v;p.r+=p.dr;if(p.y>1.05){p.y=-.05;p.x=Math.random()}
+   const px=p.x*W,py=p.y*H,sz=u*p.s;x.save();x.translate(px,py);x.globalAlpha=.55;
+   if(p.k){x.rotate(p.r*.2);x.fillStyle="#3f9a57";x.fillRect(-sz*1.6,-sz*.8,sz*3.2,sz*1.6);x.fillStyle="#7bd88f";x.fillRect(-sz*1.3,-sz*.5,sz*2.6,sz);x.fillStyle="#3f9a57";x.font=`${sz}px IBM Plex Mono`;x.textAlign="center";x.textBaseline="middle";x.fillText("$",0,1)}
+   else{x.scale(Math.abs(Math.cos(p.r)),1);x.fillStyle="#a8862c";x.beginPath();x.arc(0,0,sz,0,7);x.fill();x.fillStyle="#e8c35a";x.beginPath();x.arc(0,0,sz*.78,0,7);x.fill()}
+   x.restore()})}f()})();
+</script>
+</body>
+</html>
