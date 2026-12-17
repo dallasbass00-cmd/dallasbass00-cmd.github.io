@@ -27,8 +27,6 @@ header svg{display:block;width:100%;height:auto}
 .box ol{margin:0;padding-left:22px}.box li{margin:6px 0}
 h2{font:400 clamp(28px,3.6vw,38px)/1.1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.5px;margin:40px 0 4px}
 .sub{color:var(--soft);margin:0 0 16px}
-.tier{align-self:flex-start;display:inline-block;font:800 13px "Nunito Sans",sans-serif;border-radius:99px;padding:3px 12px;margin-bottom:6px}
-.t1{background:var(--teal);color:#fff}.t2{background:var(--yel);color:#1d1600}.t3{background:#d9dfe2;color:#2a3136}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
 .item{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;transition:border-color .2s}
 .item.on{border-color:var(--teal)}
@@ -125,7 +123,6 @@ const H=p=>"https://www.hibbett.com/"+p;
 // key, tier (set below), name, product, why, option, price, links (url or [label,url] list)
 const items=[
  ["ae3",0,"AE3 shoes","adidas Anthony Edwards 3, grade school","Ant's newest shoe. Snow Camo is the one he wants most. If it's sold out in his size, any of the other colors work.","Size 5Y (grade school)",100,[["Snow Camo",H("adidas-anthony-edwards-3-snow-camo-grade-school-kids-basketball-shoe/2060M.html")],["Cold Blooded",H("adidas-anthony-edwards-3-cold-blooded-grade-school-kids-basketball-shoe/8244L.html")],["Box Office",H("adidas-anthony-edwards-3-box-office-grade-school-kids-basketball-shoe/00EE6.html")],["Best of Adi",H("adidas-anthony-edwards-3-best-of-adi-grade-school-kids-basketball-shoe/00EE7.html")]]],
- ["sauvage",0,"Dior Sauvage","Dior Sauvage Eau de Toilette","The cologne everyone knows. Fresh and clean.","2 oz bottle",110,"https://www.sephora.com/product/sauvage-P400057"],
  ["cap",0,"Syna skull cap","Syna World skull cap (official Syna store)","Central Cee's brand. Short, snug beanie with the Syna logo.","Color Ash/Black",18.99,A("B0H66K819Q")],
  ["tonecol",0,"TONE cologne","TONE On-The-Go Cologne & Body Mist","AMP's cologne. Woodland and Coconut are his scents.","Woodland, Coconut, or both",20,[["Woodland",T("94602075")],["Coconut",T("94602087")]]],
  ["brush",0,"Electric toothbrush","Philips Sonicare 4100","A top-rated electric toothbrush with a 2-minute timer and a battery that lasts about 2 weeks.","Black",49.99,A("B0H46YSXY4")],
@@ -147,16 +144,13 @@ const items=[
  ["psplus",0,"PS Plus","PlayStation Plus Essential, 12 months","Lets him play online on his PS5 and gives free games every month.","12 month Essential, digital code",79.99,S("playstation plus essential 12 month")],
  ["psgift",0,"PlayStation gift card","PlayStation Store gift card","He can buy whatever games he wants.","Any amount, digital code",50,S("playstation store gift card")],
  ["minihoop",0,"Mini hoop","SKLZ Pro Mini Hoop","Goes over his door. Comes with a mini ball.","Standard",39.99,A("B01HRLW1LU")],
- ["ball",0,"Indoor ball","Wilson Evolution game ball","The #1 indoor ball. He already has a good outdoor ball.","Official size 29.5",79.95,A("B0HP9H8QQ6")],
  ["armsleeve",0,"Arm sleeve","Nike Pro Elite 2.0 kids' sleeves","Shooting sleeves, comes as a pair.","Black, size S/M",22,"https://www.nike.com/t/pro-elite-2-kids-sleeves-3VrlVt/N0002064-027"],
  ["slides",0,"Nike slides","Nike Calm 2.0 big kids' slides","Easy slides for after hooping.","Size 5Y, black",40,"https://www.nike.com/w?q=calm%202.0%20big%20kids%20slides"],
  ["poster",0,"Edwards poster","Trends International Anthony Edwards poster","For his wall. Comes with push pins.","With push pins",15,A("B0D98M7MCB")],
  ["face",0,"Face wash","CeraVe Foaming Facial Cleanser","A gentle starter face wash.","12 oz",16,A("B003YMJJSK")]
 ];
-const rank=["ae3","sauvage","cap","tonecol","brush","tonewash","tonedeo","wave","qzip","fleece","hoopshorts","jorts","sweatjorts","flosser","socks","legsleeve","tees","method","dove","jersey","psplus","psgift","minihoop","ball","armsleeve","slides","poster","face"];
+const rank=["ae3","cap","jersey","qzip","tonecol","sweatjorts","fleece","brush","flosser","tees","wave","tonewash","tonedeo","jorts","hoopshorts","socks","method","legsleeve","dove","psplus","psgift","minihoop","armsleeve","slides","poster","face"];
 items.sort((a,b)=>rank.indexOf(a[0])-rank.indexOf(b[0]));
-items.forEach((i,n)=>{i[1]=n<5?1:n<19?2:3});
-const tiers={1:["t1","Must-haves","If you only get a few things, these are them."],2:["t2","Would love","In order. Go as far down as you want."],3:["t3","Extras","Fun extras. Totally fine to skip."]};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=n=>"$"+(Math.round(n*100)/100).toFixed(2).replace(/\.00$/,"");
 const store=u=>{const h=new URL(u).hostname;return h.includes("amazon")?"Amazon":h.includes("target")?"Target":h.includes("nike")?"Nike":h.includes("hibbett")?"Hibbett":h.includes("walmart")?"Walmart":h.includes("sephora")?"Sephora":"store"};
@@ -168,7 +162,7 @@ const linkBtns=l=>typeof l==="string"?`<a class="btn" href="${esc(l)}">Open on $
 let picked=new Set(),bought=new Set();
 try{bought=new Set(JSON.parse(localStorage.getItem("khail-bought")||"[]"));picked=new Set(JSON.parse(localStorage.getItem("khail-picked")||"[]"))}catch(e){}
 let r=0;
-document.getElementById("list").innerHTML=[1,2,3].map(t=>`<section><h2>${tiers[t][1]}</h2><p class="sub">${tiers[t][2]}</p><div class="grid">${items.filter(i=>i[1]===t).map(i=>{r++;const [k,,n,p,w,o,c,u]=i;return `<article class="item" id="it-${k}"><span class="tier ${tiers[t][0]}">${tiers[t][1]}</span><div class="top"><span class="rank">${r}</span><div><h3>${esc(n)}</h3></div></div><p><b>${esc(p)}</b><br>${esc(w)}</p><div class="opt">Pick: <b>${esc(o)}</b></div><div class="acts"><span class="price">about ${money(c)}</span><button class="tog" id="pick-${k}" data-k="${k}" aria-pressed="false">Pick</button><button class="tog b" id="buy-${k}" data-b="${k}" aria-pressed="false">Bought</button></div><div class="links">${linkBtns(u)}</div></article>`}).join("")}</div></section>`).join("");
+document.getElementById("list").innerHTML=`<section><h2>His list</h2><p class="sub">Ranked with his favorite at the top. Go as far down as you want.</p><div class="grid">${items.map(i=>{r++;const [k,,n,p,w,o,c,u]=i;return `<article class="item" id="it-${k}"><div class="top"><span class="rank">${r}</span><div><h3>${esc(n)}</h3></div></div><p><b>${esc(p)}</b><br>${esc(w)}</p><div class="opt">Pick: <b>${esc(o)}</b></div><div class="acts"><span class="price">about ${money(c)}</span><button class="tog" id="pick-${k}" data-k="${k}" aria-pressed="false">Pick</button><button class="tog b" id="buy-${k}" data-b="${k}" aria-pressed="false">Bought</button></div><div class="links">${linkBtns(u)}</div></article>`}).join("")}</div></section>`;
 const render=()=>{
  for(const i of items){const k=i[0];
   const el=document.getElementById("it-"+k),pb=document.getElementById("pick-"+k),bb=document.getElementById("buy-"+k);
