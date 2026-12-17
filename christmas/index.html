@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#eef5fb;--card:#fff;--ink:#14202b;--soft:#4c5d6b;--berry:#b0183d;--ice:#cfe3f3;--deep:#0f3550;--line:#d7e3ee;--gold:#e8b23a;--green:#1f7a4f}
+:root{color-scheme:light;--bg:#d6e3ee;--card:#edf3f8;--ink:#14202b;--soft:#4c5d6b;--berry:#b0183d;--ice:#cddff0;--deep:#0f3550;--line:#c3d5e4;--gold:#e8b23a;--green:#1f7a4f}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:1100px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
@@ -24,19 +24,14 @@ header svg{display:block;width:100%;height:auto}
 .box ol{margin:0;padding-left:22px}.box li{margin:6px 0}
 h2{font:400 clamp(28px,3.6vw,36px)/1.1 "DM Serif Display",Georgia,serif;margin:40px 0 4px}
 .sub{color:var(--soft);margin:0 0 16px}
-.budget{background:var(--deep);color:#fff;border:0}
-.budget h2{color:#fff}
-.budget p{color:#d8e8f5;margin:0 0 14px}
 .brow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.budget label{font-weight:800}
-.budget input{font:800 18px "Nunito Sans",sans-serif;width:130px;min-height:46px;border-radius:12px;border:0;padding:0 12px}
 .chip{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid #4d7fa3;background:transparent;color:#fff;font:800 15px "Nunito Sans",sans-serif;cursor:pointer}
 .chip:hover,.chip:focus-visible{background:#1d5a80;outline:none}
 .go{background:var(--gold);color:#2a1d00;border:0}
 .go:hover,.go:focus-visible{background:#f3c55a}
 .sum{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:16px;font-size:16px;color:#d8e8f5}
 .sum b{color:#fff;font-size:20px}
-.tier{display:inline-block;font:800 13px "Nunito Sans",sans-serif;border-radius:99px;padding:3px 12px;margin-bottom:6px}
+.tier{align-self:flex-start;display:inline-block;font:800 13px "Nunito Sans",sans-serif;border-radius:99px;padding:3px 12px;margin-bottom:6px}
 .t1{background:var(--berry);color:#fff}.t2{background:var(--gold);color:#2a1d00}.t3{background:var(--ice);color:var(--deep)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
 .item{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;transition:border-color .2s}
@@ -53,15 +48,27 @@ h2{font:400 clamp(28px,3.6vw,36px)/1.1 "DM Serif Display",Georgia,serif;margin:4
 .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto;padding-top:6px}
 .acts .price{margin-right:auto}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:var(--berry);color:#fff;font-weight:800;text-decoration:none;font-size:15px}
-.tog{min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font:700 14px "Nunito Sans",sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.tog{min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:#f7fafc;color:var(--ink);font:700 14px "Nunito Sans",sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .tog[aria-pressed=true]{background:var(--berry);border-color:var(--berry);color:#fff}
 .tog.b[aria-pressed=true]{background:var(--green);border-color:var(--green)}
 .tog:disabled{opacity:.45;cursor:not-allowed}
-.btn:focus-visible,.tog:focus-visible,.budget input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.note{font-size:14px;color:var(--soft);margin:6px 0 0}
+.btn:focus-visible,.tog:focus-visible,.note{font-size:14px;color:var(--soft);margin:6px 0 0}
 .bar{position:sticky;bottom:0;background:var(--deep);color:#fff;padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));margin-top:40px}
 .bar .wrap{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between}
 .bar b{font-size:19px}
+.see{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:var(--gold);color:#2a1d00;font-weight:800;text-decoration:none}
+.see:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mine{margin-top:40px}
+.box .plist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.plist li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.plist li.done{background:#dcefe4;border-color:#b3d9c2}
+.plist .rank{width:30px;height:30px}
+.plist .nm{font-weight:800}
+.plist .op{display:block;color:var(--soft);font-size:14px;font-weight:400}
+.plist .r{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.ptot{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:17px}
+.ptot b{font-size:20px;color:var(--deep)}
+@media(max-width:560px){.plist li{grid-template-columns:auto minmax(0,1fr)}.plist .r{grid-column:1/-1;justify-content:flex-start}}
 footer{color:var(--soft);font-size:14px;padding:24px 0 30px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -92,25 +99,10 @@ footer{color:var(--soft);font-size:14px;padding:24px 0 30px}
 </header>
 
 <main class="wrap">
- <section class="box budget">
-  <h2>Pick by budget</h2>
-  <p>Type how much you want to spend and I'll check off the best items that fit, in my order. You can still check or uncheck anything after.</p>
-  <form class="brow" id="bform">
-   <label for="amt">Budget $</label>
-   <input id="amt" type="number" inputmode="numeric" min="0" step="1" placeholder="200">
-   <button class="chip go" type="submit">Pick for me</button>
-   <button class="chip" type="button" data-amt="100">$100</button>
-   <button class="chip" type="button" data-amt="200">$200</button>
-   <button class="chip" type="button" data-amt="300">$300</button>
-   <button class="chip" type="button" data-amt="500">$500</button>
-   <button class="chip" type="button" id="clear">Clear</button>
-  </form>
-  <div class="sum" id="sum"></div>
- </section>
-
  <section class="box">
   <h2>How to order</h2>
   <ol>
+   <li>Tap <b>Pick</b> on anything you want to get. Everything you pick shows up together in <b>Your picks</b> at the bottom, with the links and a total.</li>
    <li>Tap <b>Open on Amazon</b> on an item.</li>
    <li>Make sure the option in the blue box is selected (color or size). Some pages start on a different one.</li>
    <li>Check that it says <b>"Arrives before Christmas."</b> If not, text me and I'll find a swap.</li>
@@ -119,10 +111,16 @@ footer{color:var(--soft);font-size:14px;padding:24px 0 30px}
  </section>
 
  <div id="list"></div>
+ <section class="box mine" id="picks">
+  <h2>Your picks</h2>
+  <p class="sub" id="pempty">Nothing picked yet. Tap <b>Pick</b> on any item above and it shows up here.</p>
+  <ol class="plist" id="plist"></ol>
+  <div class="ptot" id="ptot" hidden></div>
+ </section>
  <footer>Prices were checked December 17 and can change a little. Love, Dallas</footer>
 </main>
 
-<div class="bar" aria-live="polite"><div class="wrap"><span>Picked: <b id="bp">$0</b> <span id="bn"></span></span><span>Bought so far: <b id="bb">$0</b></span></div></div>
+<div class="bar" aria-live="polite"><div class="wrap"><span>Picked: <b id="bp">$0</b> <span id="bn"></span></span><a class="see" href="#picks">See your picks</a></div></div>
 
 <script>
 {
@@ -157,7 +155,7 @@ const names=Object.fromEntries(items.map(i=>[i[0],i[2]]));
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=n=>"$"+(Math.round(n*100)/100).toFixed(2).replace(/\.00$/,"");
 let picked=new Set(),bought=new Set();
-try{bought=new Set(JSON.parse(localStorage.getItem("xmas-bought")||"[]"))}catch(e){}
+try{bought=new Set(JSON.parse(localStorage.getItem("xmas-bought")||"[]"));picked=new Set(JSON.parse(localStorage.getItem("xmas-picked")||"[]"))}catch(e){}
 const okDeps=(i,set)=>!(i[8]||[]).some(d=>!set.has(d));
 let r=0;
 document.getElementById("list").innerHTML=[1,2,3].map(t=>`<section><h2>${tiers[t][1]}</h2><p class="sub">${tiers[t][2]}</p><div class="grid">${items.filter(i=>i[1]===t).map(i=>{r++;const [k,,n,p,w,o,c,u,deps,site]=i;return `<article class="item" id="it-${k}"><span class="tier ${tiers[t][0]}">${tiers[t][1]}</span><div class="top"><span class="rank">${r}</span><div><h3>${esc(n)}</h3></div></div><p><b>${esc(p)}</b><br>${esc(w)}</p>${deps?`<span class="tag">Only if you get the ${deps.map(d=>esc(names[d].toLowerCase())).join(" and ")}</span>`:""}<div class="opt">Pick: <b>${esc(o)}</b></div><div class="acts"><span class="price">about ${money(c)}</span><button class="tog" id="pick-${k}" data-k="${k}" aria-pressed="false">Pick</button><button class="tog b" id="buy-${k}" data-b="${k}" aria-pressed="false">Bought</button><a class="btn" href="${u}" target="_blank" rel="noopener">Open on ${esc(site||"Amazon")}</a></div><p class="note" id="dn-${k}" hidden></p></article>`}).join("")}</div></section>`).join("");
@@ -171,19 +169,17 @@ const render=()=>{
   pb.setAttribute("aria-pressed",picked.has(k));pb.textContent=picked.has(k)?"✓ Picked":"Pick";
   bb.setAttribute("aria-pressed",bought.has(k));bb.textContent=bought.has(k)?"✓ Bought":"Bought";
  }
- const pt=items.filter(i=>picked.has(i[0])).reduce((s,i)=>s+i[6],0),bt=items.filter(i=>bought.has(i[0])).reduce((s,i)=>s+i[6],0);
+ const pt=items.filter(i=>picked.has(i[0])).reduce((s,i)=>s+i[6],0),bt=items.filter(i=>picked.has(i[0])&&bought.has(i[0])).reduce((s,i)=>s+i[6],0);
  document.getElementById("bp").textContent=money(pt);
  document.getElementById("bn").textContent=picked.size?`(${picked.size} item${picked.size>1?"s":""})`:"";
- document.getElementById("bb").textContent=money(bt);
- const all=items.reduce((s,i)=>s+i[6],0);
- document.getElementById("sum").innerHTML=`<span>Picked: <b>${money(pt)}</b></span><span>Everything on the list: <b>${money(all)}</b></span>`;
- try{localStorage.setItem("xmas-bought",JSON.stringify([...bought]))}catch(e){}
+ const mine=items.map((i,n)=>[i,n+1]).filter(([i])=>picked.has(i[0]));
+ document.getElementById("pempty").hidden=mine.length>0;
+ document.getElementById("plist").innerHTML=mine.map(([i,n])=>{const [k,,nm,,,o,c,u,,site]=i;return `<li class="${bought.has(k)?"done":""}"><span class="rank">${n}</span><span class="nm">${esc(nm)}<span class="op">Pick: ${esc(o)} · about ${money(c)}</span></span><span class="r"><button class="tog b" data-b="${k}" aria-pressed="${bought.has(k)}">${bought.has(k)?"✓ Bought":"Bought"}</button><a class="btn" href="${u}" target="_blank" rel="noopener">Open on ${esc(site||"Amazon")}</a></span></li>`}).join("");
+ const pt2=document.getElementById("ptot");pt2.hidden=!mine.length;
+ pt2.innerHTML=`<span>Total: <b>${money(pt)}</b></span><span>Bought so far: <b>${money(bt)}</b></span><span>Left to buy: <b>${money(pt-bt)}</b></span>`;
+ try{localStorage.setItem("xmas-bought",JSON.stringify([...bought]));localStorage.setItem("xmas-picked",JSON.stringify([...picked]))}catch(e){}
 };
-const fill=amt=>{picked=new Set();let left=amt;for(const i of items){if(bought.has(i[0]))continue;if(i[6]<=left&&okDeps(i,picked)){picked.add(i[0]);left-=i[6]}}render();document.getElementById("it-monitor").scrollIntoView({behavior:"smooth",block:"start"})};
-document.getElementById("bform").addEventListener("submit",e=>{e.preventDefault();const v=parseFloat(document.getElementById("amt").value);if(v>0)fill(v)});
-document.querySelectorAll("[data-amt]").forEach(b=>b.addEventListener("click",()=>{document.getElementById("amt").value=b.dataset.amt;fill(+b.dataset.amt)}));
-document.getElementById("clear").addEventListener("click",()=>{picked=new Set();document.getElementById("amt").value="";render()});
-document.getElementById("list").addEventListener("click",e=>{const p=e.target.closest("[data-k]"),b=e.target.closest("[data-b]");
+document.body.addEventListener("click",e=>{const p=e.target.closest("[data-k]"),b=e.target.closest("[data-b]");
  if(p&&!p.disabled){const k=p.dataset.k;picked.has(k)?picked.delete(k):picked.add(k);render()}
  if(b){const k=b.dataset.b;bought.has(k)?bought.delete(k):bought.add(k);render()}});
 render();
