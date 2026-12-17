@@ -136,7 +136,6 @@ const items=[
  ["topper",2,"Mattress topper","SINWEEK memory foam topper","Makes the dorm bed way more comfortable. The thinner 2 inch one is better since I sleep on my stomach.","Size Twin XL, 2 inch thick",37.99,A("B0B6W1TWT2")],
  ["pillow",2,"Pillow","Pozino flat thin pillow","A thin pillow made for stomach sleepers.","Flat Queen (1 Pack)",20.99,A("B0DZCNC369")],
  ["charger",2,"Charging brick","Anker Nano 30W charger","Fast charges my iPhone. Comes with a spare cable.","Black",18.99,A("B0B2MLRF93")],
- ["stand",2,"Laptop stand","Adjustable aluminum laptop stand","Raises my laptop next to the monitor so I'm not hunched over.","Black, if there's a color choice",24.99,A("B0C7BKZ883"),["monitor"]],
  ["flosser",2,"Water flosser","Waterpik Aquarius","The countertop one.","Black (WP-662)",59.99,A("B01LXY19XD")],
  ["lamp",2,"Desk lamp","Dimmable LED desk lamp","Better light for studying at night.","Black",23.08,A("B08923SXXP")],
  ["scale",2,"Smart scale","RENPHO smart scale","Sends my weight to my phone so I can see progress over time.","As linked",21.59,A("B01N1UX8RW")],
@@ -150,9 +149,9 @@ const items=[
  ["light",3,"Monitor light bar","Quntis monitor light bar","Sits on top of the monitor and lights the desk.","As linked",39.95,A("B08DKQ3JG1"),["monitor"]],
  ["posters",3,"Posters","One Piece Straw Hat wanted posters","Wanted posters of the crew for my dorm wall.","11 pieces, if there's a choice",13.99,A("B0B4VGX71H")]
 ];
-const rank=["monitor","keyboard","mat","mouse","tape","charger","scale","topper","flosser","stand","pillow","lamp","jersey","fan","hub","btape","notebook","hangers","light","posters"];
+const rank=["monitor","keyboard","mat","mouse","tape","charger","scale","topper","flosser","pillow","lamp","jersey","fan","hub","btape","notebook","hangers","light","posters"];
 items.sort((a,b)=>rank.indexOf(a[0])-rank.indexOf(b[0]));
-items.forEach((i,n)=>{i[1]=n<4?1:n<16?2:3});
+items.forEach((i,n)=>{i[1]=n<4?1:n<15?2:3});
 const tiers={1:["t1","Must-haves","If you only get a few things, these are them."],2:["t2","Would love","In order. Go as far down as you want."],3:["t3","Extras","Totally fine to skip these."]};
 const names=Object.fromEntries(items.map(i=>[i[0],i[2]]));
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
