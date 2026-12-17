@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Dallas's Christmas list</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef5fb;--card:#fff;--ink:#14202b;--soft:#4c5d6b;--berry:#b0183d;--ice:#cfe3f3;--deep:#0f3550;--line:#d7e3ee;--gold:#e8b23a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+header{background:linear-gradient(#0f3550,#1d5a80);color:#fff;padding:48px 0 0;position:relative;overflow:hidden}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:end}
+h1{font:400 clamp(38px,6vw,58px)/1.05 "DM Serif Display",Georgia,serif;margin:0 0 14px}
+header p{color:#d8e8f5;margin:0 0 12px;max-width:44ch}
+header .txt{padding-bottom:44px}
+header svg{display:block;width:100%;height:auto}
+@media(max-width:760px){header .wrap{grid-template-columns:1fr}header .txt{padding-bottom:0}}
+.how{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin:28px 0 8px}
+.how h2{margin-top:0}
+.how ol{margin:0;padding-left:22px}.how li{margin:6px 0}
+h2{font:400 clamp(28px,3.6vw,36px)/1.1 "DM Serif Display",Georgia,serif;margin:40px 0 4px}
+.sub{color:var(--soft);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.item h3{margin:0;font-size:19px;line-height:1.25}
+.item p{margin:0;color:var(--soft);font-size:16px}
+.opt{background:var(--ice);border-radius:10px;padding:8px 12px;font-size:15px;color:var(--deep)}
+.opt b{color:var(--ink)}
+.tag{align-self:flex-start;background:#fbe3e9;color:var(--berry);font-weight:800;font-size:13.5px;border-radius:99px;padding:3px 10px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:8px}
+.price{font-weight:800;color:var(--deep);font-size:18px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:var(--berry);color:#fff;font-weight:800;text-decoration:none;font-size:15px}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.total{background:var(--deep);color:#fff;border-radius:18px;padding:22px 24px;margin:40px 0 56px}
+.total h2{color:#fff;margin-top:0}
+.total p{color:#d8e8f5;margin:6px 0}
+footer{color:var(--soft);font-size:14px;padding-bottom:40px}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="txt">
+   <h1>Dallas's Christmas list</h1>
+   <p>Hi Mom! Everything I'm hoping for is on this page, with a link straight to each item and what to pick when you get there.</p>
+  </div>
+  <svg viewBox="0 0 520 300" role="img" aria-label="A snowy window with ornaments and a wrapped present">
+   <defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f9fd"/><stop offset="1" stop-color="#c9dcec"/></linearGradient></defs>
+   <g fill="#fff" opacity=".85"><circle cx="40" cy="40" r="2"/><circle cx="120" cy="90" r="1.6"/><circle cx="210" cy="30" r="2.2"/><circle cx="330" cy="70" r="1.5"/><circle cx="460" cy="40" r="2"/><circle cx="500" cy="120" r="1.6"/><circle cx="80" cy="170" r="1.8"/><circle cx="400" cy="150" r="2"/></g>
+   <path d="M60 0 Q60 60 60 110" stroke="#cfe3f3" stroke-width="2"/><circle cx="60" cy="128" r="18" fill="#b0183d"/><circle cx="54" cy="122" r="5" fill="#fff" opacity=".5"/><rect x="53" y="106" width="14" height="6" rx="2" fill="#e8b23a"/>
+   <path d="M150 0 Q150 40 150 70" stroke="#cfe3f3" stroke-width="2"/><circle cx="150" cy="86" r="15" fill="#e8b23a"/><circle cx="145" cy="81" r="4" fill="#fff" opacity=".5"/><rect x="144" y="66" width="12" height="5" rx="2" fill="#cfe3f3"/>
+   <path d="M440 0 Q440 50 440 90" stroke="#cfe3f3" stroke-width="2"/><circle cx="440" cy="108" r="18" fill="#cfe3f3"/><circle cx="434" cy="102" r="5" fill="#fff" opacity=".6"/><rect x="433" y="86" width="14" height="6" rx="2" fill="#e8b23a"/>
+   <path d="M0 230 C120 200 260 215 380 222 C450 226 490 212 520 210 V300 H0Z" fill="url(#s)"/>
+   <ellipse cx="270" cy="268" rx="120" ry="12" fill="#a9c3d8" opacity=".6"/>
+   <rect x="190" y="160" width="160" height="104" rx="6" fill="#b0183d"/>
+   <rect x="270" y="160" width="80" height="104" rx="0" fill="#000" opacity=".12"/>
+   <rect x="262" y="160" width="16" height="104" fill="#e8b23a"/>
+   <rect x="190" y="200" width="160" height="14" fill="#e8b23a"/>
+   <path d="M270 160 c-30 -34 -58 -8 -26 2 M270 160 c30 -34 58 -8 26 2" stroke="#e8b23a" stroke-width="8" fill="none" stroke-linecap="round"/>
+   <rect x="372" y="214" width="70" height="50" rx="5" fill="#fff"/><rect x="402" y="214" width="10" height="50" fill="#1d5a80"/><rect x="372" y="234" width="70" height="9" fill="#1d5a80"/>
+  </svg>
+ </div>
+</header>
+
+<main class="wrap">
+ <section class="how">
+  <h2>How to order</h2>
+  <ol>
+   <li>Tap <b>Open on Amazon</b> on any item.</li>
+   <li>On the Amazon page, make sure the option in the blue box is selected (color or size). Some pages start on a different one.</li>
+   <li>Check that it says <b>"Arrives before Christmas."</b> If it doesn't anymore, text me and I'll find a swap.</li>
+   <li>Items marked <b>"Only if"</b> only make sense with another item, so skip them if you skip that one.</li>
+  </ol>
+ </section>
+ <div id="list"></div>
+ <section class="total">
+  <h2>About how much it all is</h2>
+  <p>Everything on Amazon comes to about <b id="amz"></b>. With the jersey it's about <b id="all"></b>.</p>
+  <p>Prices were checked December 17 and can change a little. Please don't feel like you need to get everything.</p>
+ </section>
+ <footer>Love, Dallas</footer>
+</main>
+
+<script>
+{
+const A=a=>"https://www.amazon.com/dp/"+a;
+const groups=[
+ {h:"My desk setup",s:"For gaming and schoolwork in my dorm. My laptop plugs into the monitor so I get a big screen.",items:[
+  ["Monitor","Acer Nitro 24 inch gaming monitor","A second, bigger screen for my laptop.","Model KG241Y X1biip",89.99,A("B0DT1HS4N9"),""],
+  ["Monitor light bar","Quntis monitor light bar","Sits on top of the monitor and lights up the desk without glare on the screen.","As linked",39.95,A("B08DKQ3JG1"),"Only if you get the monitor"],
+  ["USB-C hub","Anker 7-in-1 USB-C hub","Lets me plug the monitor, keyboard, mouse and charger into my laptop with one cable.","As linked",21.99,A("B0DXJQT19B"),"Only if you get the monitor"],
+  ["Laptop stand","Adjustable aluminum laptop stand","Raises my laptop next to the monitor so I'm not hunched over.","Black, if there's a color choice",24.99,A("B0C7BKZ883"),"Only if you get the monitor and the keyboard"],
+  ["Keyboard","AULA F75 Pro wireless keyboard","A quiet, smooth mechanical keyboard. Good for typing papers and gaming.","Black color, Reaper switches",69.99,A("B0D14N2QZF"),""],
+  ["Mouse","Logitech G305 wireless mouse","A light wireless mouse that lasts months on one AA battery.","Black",26.99,A("B07CMS5Q6P"),""],
+  ["Desk mat","Large desk mat","A big mouse pad that fits under my keyboard and mouse both.","Black, 31.5 x 15.7 inch",11.99,A("B0CKMFL9CC"),""],
+  ["Desk lamp","Dimmable LED desk lamp","Better light for studying at night than the dorm ceiling light.","Black",23.08,A("B08923SXXP"),""],
+  ["Fan","Amazon Basics 7-inch air circulator","A small, strong desk fan. Dorms get hot.","As linked",20,A("B082MY2MX3"),""],
+  ["Charging brick","Anker Nano 30W charger","Fast charges my iPhone. This one comes with a spare cable.","Black",18.99,A("B0B2MLRF93"),""]]},
+ {h:"Sleep",s:"Dorm beds are pretty rough.",items:[
+  ["Mattress topper","SINWEEK memory foam topper","Makes the dorm mattress way more comfortable. I sleep on my stomach, so the thinner 2 inch one is better for my back.","Size Twin XL, 2 inch thick",37.99,A("B0B6W1TWT2"),""],
+  ["Pillow","Pozino flat thin pillow","A thin pillow made for stomach sleepers.","Flat Queen (1 Pack)",20.99,A("B0DZCNC369"),""]]},
+ {h:"Health",s:"For the gym and taking care of myself.",items:[
+  ["Smart scale","RENPHO smart scale","Sends my weight to my phone so I can see my progress over time.","As linked",21.59,A("B01N1UX8RW"),""],
+  ["Body tape measure","Perfect Measuring Tape","Measures my waist and arms to track progress.","As linked",8.99,A("B00DEGIVVW"),""],
+  ["Water flosser","Waterpik Aquarius","The countertop one. My dentist will be happy.","Black (WP-662)",59.99,A("B01LXY19XD"),""]]},
+ {h:"Everyday stuff",s:"Small things I'll use all the time.",items:[
+  ["Tape measure","Stanley PowerLock 25 ft","A regular tape measure to keep around.","25 ft",15.28,A("B00FFA7TGS"),""],
+  ["Notebook","Five Star 5 subject notebook","One notebook for all my spring classes.","As linked",6.97,A("B003O2RXUQ"),""],
+  ["Hangers","Amazon Basics velvet hangers","I need a few more for my closet.","Black",14.09,A("B00FXNABPI"),""],
+  ["Posters","One Piece Straw Hat wanted posters","Wanted posters of the whole crew for my dorm wall.","11 pieces, if there's a choice",13.99,A("B0B4VGX71H"),""]]},
+ {h:"Not on Amazon",s:"Please get this one from the official NBA Store so it's real.",items:[
+  ["Luka Lakers jersey","Nike Swingman jersey, Luka Dončić","My favorite player's jersey, the gold one.","Icon Edition (gold), size XL",124.99,"https://store.nba.com/los-angeles-lakers/luka-don%C4%8Di%C4%87-icon/t-36037457+a-0180237778+z-93-3048863237","","NBA Store"]]}
+];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let amz=0,all=0;
+document.getElementById("list").innerHTML=groups.map(g=>`<section><h2>${esc(g.h)}</h2><p class="sub">${esc(g.s)}</p><div class="grid">${g.items.map(([n,p,w,o,c,u,dep,site])=>{all+=c;if(!site)amz+=c;return `<article class="item"><h3>${esc(n)}</h3><p><b>${esc(p)}</b><br>${esc(w)}</p>${dep?`<span class="tag">${esc(dep)}</span>`:""}<div class="opt">Pick: <b>${esc(o)}</b></div><div class="foot"><span class="price">about $${c.toFixed(2).replace(/\.00$/,"")}</span><a class="btn" href="${u}" target="_blank" rel="noopener">Open on ${esc(site||"Amazon")}</a></div></article>`}).join("")}</div></section>`).join("");
+document.getElementById("amz").textContent="$"+Math.round(amz);
+document.getElementById("all").textContent="$"+Math.round(all);
+}
+</script>
+</body>
+</html>
